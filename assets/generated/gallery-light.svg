@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="356" viewBox="0 0 960 356" fill="none" role="img" aria-label="Selected Systems and Core Stack Gallery">
+  <defs>
+    <linearGradient id="g4-bg-light" x1="0" y1="0" x2="960" y2="356" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F5"/>
+      <stop offset="100%" stop-color="#F3F1EA"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="354" rx="18" fill="url(#g4-bg-light)" stroke="#E2DFD5" stroke-width="1"/>
+
+  <rect x="28" y="25" width="8" height="8" rx="2" fill="#B45309"/>
+  <text x="44" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.6" fill="#141413">04 / SELECTED WORK &amp; PRODUCTION STACK</text>
+  <text x="932" y="33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" letter-spacing="0.8" fill="#75736C">PINNED REPOSITORIES  ·  PRIVATE ENGINEERING LABS</text>
+
+  
+      <g transform="translate(28, 62)">
+        <rect width="444" height="104" rx="14" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+        <rect x="20" y="0.5" width="44" height="1.8" rx="0.9" fill="#3EB5A3"/>
+
+        <!-- Tactile Domain Icon Tile -->
+        <rect x="16" y="16" width="28" height="28" rx="8" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+        <g transform="translate(22, 22)"><rect x="3" y="1" width="10" height="14" rx="2" stroke="#3EB5A3" stroke-width="1.4" fill="none"/><circle cx="8" cy="12" r="1" fill="#3EB5A3"/></g>
+
+        <text x="54" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700" fill="#141413">Flutter Cross-Platform</text>
+        <rect x="336" y="16" width="92" height="20" rx="6" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+        <text x="382" y="29.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" letter-spacing="0.6" fill="#57554F">PRIVATE LAB</text>
+
+        <text x="54" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.4" fill="#57554F">Modular Flutter architecture, predictable state</text>
+        <text x="54" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.4" fill="#57554F">orchestration, and native device integrations.</text>
+
+        <circle cx="58" cy="87" r="3.4" fill="#3EB5A3"/>
+        <text x="67" y="90.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#141413">Dart</text>
+        <text x="106" y="90.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736C">· dart-lab</text>
+        <text x="426" y="90.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#B45309">266+ commits</text>
+      </g>
+      <g transform="translate(488, 62)">
+        <rect width="444" height="104" rx="14" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+        <rect x="20" y="0.5" width="44" height="1.8" rx="0.9" fill="#5DB075"/>
+
+        <!-- Tactile Domain Icon Tile -->
+        <rect x="16" y="16" width="28" height="28" rx="8" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+        <g transform="translate(22, 22)"><path d="M 3 5 L 8 2 L 13 5 L 13 11 L 8 14 L 3 11 Z" stroke="#5DB075" stroke-width="1.4" fill="none"/><circle cx="8" cy="8" r="2" fill="#5DB075"/></g>
+
+        <text x="54" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700" fill="#141413">.NET Backend Systems</text>
+        <rect x="336" y="16" width="92" height="20" rx="6" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+        <text x="382" y="29.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" letter-spacing="0.6" fill="#57554F">PRIVATE LAB</text>
+
+        <text x="54" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.4" fill="#57554F">Typed C# / .NET services, clean-architecture</text>
+        <text x="54" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.4" fill="#57554F">boundaries, and relational data modeling.</text>
+
+        <circle cx="58" cy="87" r="3.4" fill="#5DB075"/>
+        <text x="67" y="90.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#141413">C#</text>
+        <text x="100" y="90.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736C">· csharp-lab</text>
+        <text x="426" y="90.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#B45309">210+ commits</text>
+      </g>
+      <g transform="translate(28, 180)">
+        <rect width="444" height="104" rx="14" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+        <rect x="20" y="0.5" width="44" height="1.8" rx="0.9" fill="#648DC4"/>
+
+        <!-- Tactile Domain Icon Tile -->
+        <rect x="16" y="16" width="28" height="28" rx="8" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+        <g transform="translate(22, 22)"><path d="M 8 1 L 9.8 6.2 L 15 8 L 9.8 9.8 L 8 15 L 6.2 9.8 L 1 8 L 6.2 6.2 Z" stroke="#648DC4" stroke-width="1.3" fill="#648DC4" fill-opacity="0.22"/></g>
+
+        <text x="54" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700" fill="#141413">Applied AI &amp; RAG Workflows</text>
+        <rect x="336" y="16" width="92" height="20" rx="6" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+        <text x="382" y="29.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" letter-spacing="0.6" fill="#B45309">COLLAB</text>
+
+        <text x="54" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.4" fill="#57554F">Retrieval-augmented generation pipelines, document</text>
+        <text x="54" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.4" fill="#57554F">indexing, and Python inference services.</text>
+
+        <circle cx="58" cy="87" r="3.4" fill="#648DC4"/>
+        <text x="67" y="90.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#141413">Python</text>
+        <text x="119" y="90.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736C">· Model_RAG_MenuGreen</text>
+        <text x="426" y="90.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#B45309">147+ commits</text>
+      </g>
+      <g transform="translate(488, 180)">
+        <rect width="444" height="104" rx="14" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+        <rect x="20" y="0.5" width="44" height="1.8" rx="0.9" fill="#E0B074"/>
+
+        <!-- Tactile Domain Icon Tile -->
+        <rect x="16" y="16" width="28" height="28" rx="8" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+        <g transform="translate(22, 22)"><path d="M 3.5 4.5 L 7.5 8 L 3.5 11.5 M 8.5 11.5 L 12.5 11.5" stroke="#E0B074" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+
+        <text x="54" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700" fill="#141413">Adaptive Profile Engine</text>
+        <rect x="336" y="16" width="92" height="20" rx="6" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+        <text x="382" y="29.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" letter-spacing="0.6" fill="#047857">OPEN SOURCE</text>
+
+        <text x="54" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.4" fill="#57554F">Zero-dependency Node.js GraphQL collector &amp; adaptive</text>
+        <text x="54" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.4" fill="#57554F">Dark/Light SVG renderer via Actions.</text>
+
+        <circle cx="58" cy="87" r="3.4" fill="#E0B074"/>
+        <text x="67" y="90.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#141413">JavaScript</text>
+        <text x="145" y="90.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736C">· MingoUwU/MingoUwU</text>
+        <text x="426" y="90.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#B45309">CI/CD Live</text>
+      </g>
+
+  <line x1="28" y1="292" x2="932" y2="292" stroke="#EAE7DF" stroke-width="1"/>
+  
+      <g transform="translate(28.0, 306)">
+        <rect width="112" height="28" rx="8" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+        <circle cx="12" cy="14" r="3" fill="#3EB5A3"/>
+        <text x="21" y="17.8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.6" font-weight="600" fill="#57554F">Flutter · Dart</text>
+      </g>
+      <g transform="translate(145.1, 306)">
+        <rect width="92" height="28" rx="8" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+        <circle cx="12" cy="14" r="3" fill="#5DB075"/>
+        <text x="21" y="17.8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.6" font-weight="600" fill="#57554F">C# · .NET</text>
+      </g>
+      <g transform="translate(242.3, 306)">
+        <rect width="108" height="28" rx="8" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+        <circle cx="12" cy="14" r="3" fill="#648DC4"/>
+        <text x="21" y="17.8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.6" font-weight="600" fill="#57554F">Python · RAG</text>
+      </g>
+      <g transform="translate(355.4, 306)">
+        <rect width="138" height="28" rx="8" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+        <circle cx="12" cy="14" r="3" fill="#7AA2D4"/>
+        <text x="21" y="17.8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.6" font-weight="600" fill="#57554F">TypeScript · React</text>
+      </g>
+      <g transform="translate(498.6, 306)">
+        <rect width="74" height="28" rx="8" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+        <circle cx="12" cy="14" r="3" fill="#E0B074"/>
+        <text x="21" y="17.8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.6" font-weight="600" fill="#57554F">Node.js</text>
+      </g>
+      <g transform="translate(577.7, 306)">
+        <rect width="142" height="28" rx="8" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+        <circle cx="12" cy="14" r="3" fill="#648DC4"/>
+        <text x="21" y="17.8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.6" font-weight="600" fill="#57554F">PostgreSQL · MySQL</text>
+      </g>
+      <g transform="translate(724.9, 306)">
+        <rect width="72" height="28" rx="8" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+        <circle cx="12" cy="14" r="3" fill="#5BB1C2"/>
+        <text x="21" y="17.8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.6" font-weight="600" fill="#57554F">Docker</text>
+      </g>
+      <g transform="translate(802.0, 306)">
+        <rect width="130" height="28" rx="8" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+        <circle cx="12" cy="14" r="3" fill="#D4845E"/>
+        <text x="21" y="17.8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.6" font-weight="600" fill="#57554F">AWS · Azure · GCP</text>
+      </g>
+</svg>

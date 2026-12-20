@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="66" viewBox="0 0 960 66" fill="none" role="img" aria-label="Profile Closing Signature">
+  <defs>
+    <linearGradient id="f4-wave-dark" x1="470" y1="0" x2="730" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0B074" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#E0B074" stop-opacity="0.9"/>
+      <stop offset="78%" stop-color="#E06D53" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#E06D53" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes f4Shift {
+      from { stroke-dashoffset: 52; }
+      to { stroke-dashoffset: 0; }
+    }
+    .f4-sig {
+      stroke-dasharray: 8 8;
+      animation: f4Shift 3s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .f4-sig { animation: none; }
+    }
+  </style>
+
+  <rect x="1" y="1" width="958" height="64" rx="14" fill="#14161B" stroke="#252830" stroke-width="1"/>
+  <circle cx="28" cy="27" r="3" fill="#E0B074"/>
+  <text x="41" y="31" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" letter-spacing="1.2" fill="#F5F4F0">NGUYỄN TRUNG NAM  ·  @MINGOUWU</text>
+  <text x="41" y="48" font-family="'Iowan Old Style', Georgia, Cambria, 'Times New Roman', Times, serif" font-size="11.5" font-style="italic" fill="#7E7E7A">Built with Node.js, GitHub GraphQL API &amp; adaptive vector pipelines</text>
+
+  <path d="M 480 33 L 544 33 L 556 20 L 568 46 L 580 24 L 592 39 L 604 33 L 728 33" stroke="url(#f4-wave-dark)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="f4-sig"/>
+
+  <text x="932" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#E0B074">VIETNAM · UTC+7</text>
+  <text x="932" y="47" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.4" fill="#7E7E7A">SYNCED 2026-12-20</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="40" viewBox="0 0 170 40" fill="none" role="img" aria-label="LinkedIn">
+  <defs>
+    <linearGradient id="b4-bg-linkedin-dark" x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14161B"/>
+      <stop offset="100%" stop-color="#0F1014"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="168.5" height="38.5" rx="10" fill="url(#b4-bg-linkedin-dark)" stroke="#252830" stroke-width="1"/>
+  <rect x="16" y="0.75" width="138" height="1.2" fill="#E0B074" fill-opacity="0.55"/>
+  <g transform="translate(14, 12)">
+    <rect x="1" y="1" width="14" height="14" rx="2.5" stroke="#E0B074" stroke-width="1.4" fill="none"/><circle cx="4.8" cy="4.8" r="1.1" fill="#E0B074"/><line x1="4.8" y1="7.2" x2="4.8" y2="11.8" stroke="#E0B074" stroke-width="1.5" stroke-linecap="round"/><path d="M 7.8 11.8 L 7.8 7.5 C 7.8 6.8 8.4 6.5 9.2 6.5 C 10.2 6.5 11.2 7.1 11.2 8.4 L 11.2 11.8" stroke="#E0B074" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="38" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600" fill="#F5F4F0">LinkedIn</text>
+  <text x="156" y="23.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" fill="#7E7E7A">Connect</text>
+</svg>

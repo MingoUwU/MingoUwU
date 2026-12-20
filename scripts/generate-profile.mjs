@@ -1,13 +1,11 @@
 #!/usr/bin/env node
 /**
- * Minimalist Editorial GitHub Profile Engine (v3 — Gallery Monograph)
+ * Luxury Editorial UI GitHub Profile Engine (v4 — Obsidian & Champagne Gold)
  * Zero external dependencies — native Node.js 20+ ESM.
  *
- * Generates transparent-canvas Swiss editorial SVGs that blend seamlessly
- * onto GitHub's native Dark & Light surfaces:
- *  - assets/generated/masthead-{dark,light}.svg : Editorial sans + italic serif lockup
- *  - assets/generated/ledger-{dark,light}.svg   : Minimalist live stats, hairline sparkline,
- *                                                 public+private language ratio & recent activity
+ * Combines bespoke architectural photography composited inside a frosted glass
+ * Hero UI with minimalist tactile Bento panels, live GraphQL telemetry,
+ * and a zero-3rd-party bespoke SVG Action Dock (Dark & Light adaptive).
  */
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -18,50 +16,83 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const CONFIG_PATH = path.join(ROOT, "profile.config.json");
 const OUTPUT_DIR = path.join(ROOT, "assets", "generated");
+const ART_DIR = path.join(ROOT, "assets", "art");
 const CONTRIB_3D_PATH = path.join(
   ROOT,
   "profile-3d-contrib",
   "profile-night-view.svg",
 );
 
-// Refined, archival muted language palette (no harsh neon)
+// Curated luxury archival language palette (warm, refined — zero harsh AI neon)
 const LANGUAGE_COLORS = new Map([
-  ["Dart", "#3CAEA3"],
-  ["C#", "#5FA777"],
-  ["Python", "#5B84B1"],
-  ["JavaScript", "#D9B44A"],
-  ["TypeScript", "#6C9BCF"],
-  ["Java", "#C97D5D"],
-  ["C++", "#B86B77"],
-  ["Go", "#5AA9B8"],
-  ["Rust", "#C47D59"],
-  ["Other", "#71717A"],
+  ["Dart", "#3EB5A3"],
+  ["C#", "#5DB075"],
+  ["Python", "#648DC4"],
+  ["JavaScript", "#E0B074"],
+  ["TypeScript", "#7AA2D4"],
+  ["Java", "#D4845E"],
+  ["C++", "#C96F7B"],
+  ["Go", "#5BB1C2"],
+  ["Rust", "#D47D55"],
+  ["Other", "#7A7A82"],
 ]);
 
 const THEMES = {
   dark: {
     id: "dark",
-    ink: "#F4F4F5",
-    inkSoft: "#D4D4D8",
-    muted: "#9CA3AF",
-    subtle: "#71717A",
-    hairline: "#27272A",
-    hairlineStrong: "#3F3F46",
-    accent: "#D9A066", // Warm gallery champagne-bronze
-    accentSoft: "#B88450",
-    sparkDotBg: "#0D1117",
+    bgTop: "#111216",
+    bgBot: "#0A0B0E",
+    cardBg: "#14161B",
+    cardBgAlt: "#0F1014",
+    glassBg: "#0B0C10",
+    glassOpacity: "0.80",
+    pillBg: "#1A1C22",
+    border: "#252830",
+    borderBright: "#363A45",
+    borderSubtle: "#1D2028",
+    gridLine: "#1E2129",
+    ink: "#F5F4F0",
+    inkTitleEnd: "#D6D3CB",
+    inkSecondary: "#A3A29E",
+    inkMuted: "#7E7E7A",
+    gold: "#E0B074",
+    terracotta: "#E06D53",
+    sage: "#6EE7B7",
+    stone: "#B8B5AD",
+    trackBg: "#20232B",
+    scrimColor: "#08090C",
+    scrimLeft: "0.94",
+    scrimMid: "0.62",
+    scrimRight: "0.18",
+    scrimBot: "0.86",
   },
   light: {
     id: "light",
-    ink: "#18181B",
-    inkSoft: "#3F3F46",
-    muted: "#52525B",
-    subtle: "#71717A",
-    hairline: "#E4E4E7",
-    hairlineStrong: "#D4D4D8",
-    accent: "#B45309", // Refined warm sienna-bronze
-    accentSoft: "#92400E",
-    sparkDotBg: "#FFFFFF",
+    bgTop: "#FAF9F5",
+    bgBot: "#F3F1EA",
+    cardBg: "#FFFFFF",
+    cardBgAlt: "#F7F6F1",
+    glassBg: "#FFFFFF",
+    glassOpacity: "0.86",
+    pillBg: "#F1EFE8",
+    border: "#E2DFD5",
+    borderBright: "#CFCBBF",
+    borderSubtle: "#EAE7DF",
+    gridLine: "#E8E5DC",
+    ink: "#141413",
+    inkTitleEnd: "#3B3A37",
+    inkSecondary: "#57554F",
+    inkMuted: "#75736C",
+    gold: "#B45309",
+    terracotta: "#C2410C",
+    sage: "#047857",
+    stone: "#6B6860",
+    trackBg: "#E8E5DC",
+    scrimColor: "#F9F8F4",
+    scrimLeft: "0.92",
+    scrimMid: "0.58",
+    scrimRight: "0.12",
+    scrimBot: "0.84",
   },
 };
 
@@ -85,6 +116,31 @@ function truncate(text, maxLen) {
   const clean = String(text ?? "").trim();
   if (clean.length <= maxLen) return clean;
   return `${clean.slice(0, Math.max(0, maxLen - 1)).trimEnd()}…`;
+}
+
+function wrapText(text, maxChars, maxLines = 2) {
+  const words = String(text ?? "").trim().split(/\s+/);
+  const lines = [];
+  let current = "";
+
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (candidate.length <= maxChars) {
+      current = candidate;
+    } else {
+      if (current) lines.push(current);
+      current = word;
+      if (lines.length === maxLines - 1) break;
+    }
+  }
+
+  if (lines.length < maxLines && current) {
+    const consumed = lines.reduce((acc, l) => acc + l.split(/\s+/).length, 0);
+    const rest = words.slice(consumed).join(" ");
+    lines.push(truncate(rest || current, maxChars));
+  }
+
+  return lines.slice(0, maxLines);
 }
 
 function formatNumber(n) {
@@ -116,13 +172,17 @@ function getSyncedDate(timezone) {
   }
 }
 
-function buildSparkline(points) {
-  if (!points.length) return "";
-  if (points.length === 1) {
-    return `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+function buildMonotoneSpline(points, baselineY) {
+  if (!points.length) return { line: "", area: "" };
+  const n = points.length;
+  if (n === 1) {
+    const p = points[0];
+    return {
+      line: `M ${p.x.toFixed(1)} ${p.y.toFixed(1)}`,
+      area: `M ${p.x.toFixed(1)} ${baselineY.toFixed(1)} L ${p.x.toFixed(1)} ${p.y.toFixed(1)} L ${p.x.toFixed(1)} ${baselineY.toFixed(1)} Z`,
+    };
   }
 
-  const n = points.length;
   const dx = [];
   const slopes = [];
   for (let i = 0; i < n - 1; i += 1) {
@@ -145,23 +205,24 @@ function buildSparkline(points) {
     }
   }
 
-  const minY = Math.min(...points.map((p) => p.y)) - 1;
-  const maxY = Math.max(...points.map((p) => p.y)) + 1;
-  const clampY = (y) => Math.max(minY, Math.min(maxY, y));
+  const minY = Math.min(...points.map((p) => p.y)) - 2;
+  const clampY = (y) => Math.max(minY, Math.min(baselineY, y));
 
-  let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+  let line = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
   for (let i = 0; i < n - 1; i += 1) {
     const p0 = points[i];
     const p1 = points[i + 1];
     const step = dx[i] / 3;
-    d += ` C ${(p0.x + step).toFixed(1)} ${clampY(p0.y + tangents[i] * step).toFixed(1)}, ${(p1.x - step).toFixed(1)} ${clampY(p1.y - tangents[i + 1] * step).toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+    line += ` C ${(p0.x + step).toFixed(1)} ${clampY(p0.y + tangents[i] * step).toFixed(1)}, ${(p1.x - step).toFixed(1)} ${clampY(p1.y - tangents[i + 1] * step).toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
   }
-  return d;
+
+  const area = `${line} L ${points[n - 1].x.toFixed(1)} ${baselineY.toFixed(1)} L ${points[0].x.toFixed(1)} ${baselineY.toFixed(1)} Z`;
+  return { line, area };
 }
 
 // ---------- Data Collectors ----------
 
-async function parseLocal3DSnapshot(config) {
+async function parseLocalSnapshot(config) {
   const snapshot = structuredClone(config.fallbackSnapshot);
   try {
     const svg = await readFile(CONTRIB_3D_PATH, "utf8");
@@ -186,40 +247,41 @@ async function parseLocal3DSnapshot(config) {
         parsed.push({
           name,
           count: Number(m[2]),
-          color: LANGUAGE_COLORS.get(name) ?? "#71717A",
+          color: LANGUAGE_COLORS.get(name) ?? "#7A7A82",
         });
       }
       if (parsed.length > 0) snapshot.languages = parsed;
     }
   } catch {
-    // Use config fallback snapshot
+    // Keep config fallback
   }
 
   const dartCount =
-    snapshot.languages.find((l) => l.name === "Dart")?.count ?? 264;
+    snapshot.languages.find((l) => l.name === "Dart")?.count ?? 266;
   const csCount =
-    snapshot.languages.find((l) => l.name === "C#")?.count ?? 209;
+    snapshot.languages.find((l) => l.name === "C#")?.count ?? 210;
 
   snapshot.recentActivity = [
     {
       repo: "MingoUwU",
-      detail: "Editorial profile & GraphQL sync",
+      detail: "Obsidian & Gold editorial profile UI",
       lang: "JavaScript",
       meta: "Active",
     },
     {
       repo: "dart-lab",
-      detail: "Flutter cross-platform systems",
+      detail: "Flutter cross-platform architecture",
       lang: "Dart",
       meta: `${dartCount} commits`,
     },
     {
       repo: "csharp-lab",
-      detail: ".NET services & data modeling",
+      detail: ".NET clean services & data layer",
       lang: "C#",
       meta: `${csCount} commits`,
     },
   ];
+  snapshot.featuredTracks = config.engineeringTracks;
 
   return snapshot;
 }
@@ -260,7 +322,7 @@ async function fetchLiveGitHubTelemetry(config, token) {
   const from = new Date(to.getTime() - 365 * 24 * 60 * 60 * 1000);
 
   const query = `
-    query ProfileLedger($login: String!, $from: DateTime!, $to: DateTime!) {
+    query ProfileTelemetry($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
         repositories(ownerAffiliations: OWNER, first: 20, orderBy: { field: PUSHED_AT, direction: DESC }) {
           totalCount
@@ -270,6 +332,18 @@ async function fetchLiveGitHubTelemetry(config, token) {
             isPrivate
             pushedAt
             primaryLanguage { name color }
+          }
+        }
+        pinnedItems(first: 4, types: REPOSITORY) {
+          nodes {
+            ... on Repository {
+              name
+              nameWithOwner
+              description
+              isPrivate
+              stargazerCount
+              primaryLanguage { name color }
+            }
           }
         }
         pullRequests(first: 1) { totalCount }
@@ -387,30 +461,48 @@ async function fetchLiveGitHubTelemetry(config, token) {
     .map(([name, count]) => ({
       name,
       count,
-      color: LANGUAGE_COLORS.get(name) ?? "#71717A",
+      color: LANGUAGE_COLORS.get(name) ?? "#7A7A82",
     }))
     .sort((a, b) => b.count - a.count);
 
   const topLanguages = sortedLangs.slice(0, 5);
   const otherCount = sortedLangs.slice(5).reduce((sum, l) => sum + l.count, 0);
   if (otherCount > 0) {
-    topLanguages.push({ name: "Other", count: otherCount, color: "#71717A" });
+    topLanguages.push({ name: "Other", count: otherCount, color: "#7A7A82" });
   }
 
-  // Live recent activity feed (3 latest pushed repositories, privacy-respecting)
-  const repoNodes = user.repositories?.nodes ?? [];
-  const recentActivity = repoNodes.slice(0, 3).map((r) => {
-    const lang = r.primaryLanguage?.name ?? "Code";
-    const fallbackDesc = r.isPrivate
-      ? `Private ${lang} workspace`
-      : "Public repository update";
-    return {
-      repo: r.name,
-      detail: truncate(r.description || fallbackDesc, 34),
-      lang,
-      meta: formatShortDate(r.pushedAt, config.identity.timezone),
-    };
-  });
+  const recentActivity = (user.repositories?.nodes ?? [])
+    .slice(0, 3)
+    .map((r) => {
+      const lang = r.primaryLanguage?.name ?? "Code";
+      const fallbackDesc = r.isPrivate
+        ? `Private ${lang} engineering workspace`
+        : "Repository commit update";
+      return {
+        repo: r.name,
+        detail: truncate(r.description || fallbackDesc, 34),
+        lang,
+        meta: formatShortDate(r.pushedAt, config.identity.timezone),
+      };
+    });
+
+  const pinnedPublic = (user.pinnedItems?.nodes ?? [])
+    .filter(
+      (r) =>
+        r &&
+        !r.isPrivate &&
+        r.name.toLowerCase() !== owner.toLowerCase() &&
+        Boolean(r.description),
+    )
+    .map((r) => ({
+      name: r.name,
+      repo: r.nameWithOwner,
+      visibility: "PUBLIC REPO",
+      language: r.primaryLanguage?.name ?? "Code",
+      color: LANGUAGE_COLORS.get(r.primaryLanguage?.name) ?? "#E0B074",
+      metric: r.stargazerCount > 0 ? `★ ${r.stargazerCount}` : "PINNED",
+      summary: r.description,
+    }));
 
   const annualCommits =
     (collection.totalCommitContributions ?? 0) +
@@ -443,186 +535,599 @@ async function fetchLiveGitHubTelemetry(config, token) {
     recentActivity:
       recentActivity.length >= 3
         ? recentActivity
-        : (await parseLocal3DSnapshot(config)).recentActivity,
+        : (await parseLocalSnapshot(config)).recentActivity,
+    featuredTracks: [...pinnedPublic, ...(config.engineeringTracks ?? [])].slice(0, 4),
   };
 }
 
-// ---------- v3 Editorial SVG Renderers (Transparent Canvas) ----------
+// ---------- v4 Luxury Editorial SVG Renderers ----------
 
-function renderMastheadSvg(config, data, theme, syncedDate) {
+function renderHeroSvg(config, data, theme, syncedDate, coverDataUri) {
   const { identity } = config;
-  const year = syncedDate.slice(0, 4);
+  const dailyAvg = (data.annualContributions / 365).toFixed(1);
+  const activePct = Math.round((data.activeDays / 365) * 100);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="114" viewBox="0 0 960 114" fill="none" role="img" aria-label="${escapeXml(identity.name)} — ${escapeXml(identity.role)}">
+  const metrics = [
+    {
+      val: formatNumber(data.annualContributions),
+      lbl: "CONTRIBUTIONS · 12M",
+      sub: `~${dailyAvg} daily avg`,
+      color: theme.gold,
+    },
+    {
+      val: `${data.longestStreak}d`,
+      lbl: "LONGEST STREAK",
+      sub: `peak day · ${data.bestDay}`,
+      color: theme.terracotta,
+    },
+    {
+      val: `${data.activeDays}d`,
+      lbl: "ACTIVE DAYS",
+      sub: `${activePct}% of calendar year`,
+      color: theme.sage,
+    },
+    {
+      val: `${data.totalRepositories}`,
+      lbl: "REPOSITORIES",
+      sub: `${data.pullRequests} PRs · ${formatNumber(data.totalCommits)} commits`,
+      color: theme.stone,
+    },
+  ];
+
+  const stripMarkup = metrics
+    .map((m, idx) => {
+      const x = 56 + idx * 224;
+      return `
+      <g transform="translate(${x}, 270)">
+        ${idx > 0 ? `<line x1="-22" y1="6" x2="-22" y2="48" stroke="${theme.border}" stroke-width="1"/>` : ""}
+        <rect x="0" y="0" width="22" height="2" rx="1" fill="${m.color}"/>
+        <text x="0" y="25" font-family="${FONT_SANS}" font-size="22" font-weight="800" letter-spacing="-0.5" fill="${theme.ink}">${escapeXml(m.val)}</text>
+        <text x="0" y="40" font-family="${FONT_MONO}" font-size="8.6" font-weight="700" letter-spacing="0.9" fill="${theme.inkSecondary}">${escapeXml(m.lbl)}</text>
+        <text x="0" y="53" font-family="${FONT_MONO}" font-size="8.6" fill="${theme.inkMuted}">${escapeXml(m.sub)}</text>
+      </g>`;
+    })
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" fill="none" role="img" aria-label="${escapeXml(identity.name)} — ${escapeXml(identity.role)}">
+  <defs>
+    <clipPath id="h4-clip-${theme.id}">
+      <rect x="1" y="1" width="958" height="358" rx="20"/>
+    </clipPath>
+    <linearGradient id="h4-scrim-x-${theme.id}" x1="0" y1="0" x2="960" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${theme.scrimColor}" stop-opacity="${theme.scrimLeft}"/>
+      <stop offset="46%" stop-color="${theme.scrimColor}" stop-opacity="${theme.scrimMid}"/>
+      <stop offset="100%" stop-color="${theme.scrimColor}" stop-opacity="${theme.scrimRight}"/>
+    </linearGradient>
+    <linearGradient id="h4-scrim-y-${theme.id}" x1="0" y1="0" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${theme.scrimColor}" stop-opacity="0.28"/>
+      <stop offset="58%" stop-color="${theme.scrimColor}" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="${theme.scrimColor}" stop-opacity="${theme.scrimBot}"/>
+    </linearGradient>
+    <linearGradient id="h4-title-${theme.id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${theme.ink}"/>
+      <stop offset="100%" stop-color="${theme.inkTitleEnd}"/>
+    </linearGradient>
+    <linearGradient id="h4-spec-${theme.id}" x1="120" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${theme.gold}" stop-opacity="0"/>
+      <stop offset="35%" stop-color="${theme.gold}" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="${theme.terracotta}" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="${theme.gold}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="h4-mono-${theme.id}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${theme.gold}"/>
+      <stop offset="100%" stop-color="${theme.terracotta}"/>
+    </linearGradient>
+  </defs>
+
   <style>
-    @keyframes calmPulse {
-      0%, 100% { opacity: 0.95; }
-      50% { opacity: 0.35; }
+    @keyframes amberPulse {
+      0% { transform: scale(1); opacity: 0.72; }
+      75% { transform: scale(2.5); opacity: 0; }
+      100% { transform: scale(2.5); opacity: 0; }
     }
-    .dot-calm {
-      animation: calmPulse 3.6s ease-in-out infinite;
+    .gold-beacon {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: amberPulse 3s ease-out infinite;
     }
     @media (prefers-reduced-motion: reduce) {
-      .dot-calm { animation: none; }
+      .gold-beacon { animation: none; }
     }
   </style>
 
-  <!-- Editorial Title Lockup (Left) -->
-  <text x="0" y="42" font-family="${FONT_SANS}" font-size="38" font-weight="700" letter-spacing="-1.1" fill="${theme.ink}">${escapeXml(identity.name)}</text>
-  <text x="2" y="72" font-family="${FONT_SERIF}" font-size="16.5" font-style="italic" fill="${theme.muted}">Software Engineer — crafting full-stack, mobile &amp; applied AI systems</text>
+  <g clip-path="url(#h4-clip-${theme.id})">
+    <!-- Bespoke Architectural Fine-Art Photography Backdrop -->
+    <rect x="0" y="0" width="960" height="360" fill="${theme.bgBot}"/>
+    <image href="${coverDataUri}" x="0" y="0" width="960" height="360" preserveAspectRatio="xMidYMid slice"/>
 
-  <!-- Quiet Architectural Metadata (Right) -->
-  <circle cx="838" cy="24" r="3" fill="${theme.accent}" class="dot-calm"/>
-  <text x="960" y="28" text-anchor="end" font-family="${FONT_MONO}" font-size="10.2" font-weight="600" letter-spacing="1.6" fill="${theme.inkSoft}">${escapeXml(identity.location.toUpperCase())} · ${escapeXml(identity.utcOffset)}</text>
-  <text x="960" y="50" text-anchor="end" font-family="${FONT_MONO}" font-size="10.2" letter-spacing="0.5" fill="${theme.subtle}">@${escapeXml(identity.handle)}  /  ${formatNumber(data.annualContributions)} contribs (${year})</text>
-  <text x="960" y="71" text-anchor="end" font-family="${FONT_MONO}" font-size="9.5" letter-spacing="0.6" fill="${theme.subtle}">SYNCED ${escapeXml(syncedDate)}</text>
+    <!-- Cinematic Editorial Vignette Scrims -->
+    <rect x="0" y="0" width="960" height="360" fill="url(#h4-scrim-x-${theme.id})"/>
+    <rect x="0" y="0" width="960" height="360" fill="url(#h4-scrim-y-${theme.id})"/>
 
-  <!-- Swiss Editorial Hairline Rule -->
-  <line x1="0" y1="98" x2="960" y2="98" stroke="${theme.hairline}" stroke-width="1"/>
-  <rect x="0" y="97.25" width="56" height="2" fill="${theme.accent}"/>
+    <!-- Top Specular Metallic Edge -->
+    <rect x="120" y="1" width="720" height="1.6" fill="url(#h4-spec-${theme.id})"/>
+
+    <!-- Top Frosted Status Capsules -->
+    <g transform="translate(36, 24)">
+      <rect width="204" height="26" rx="13" fill="${theme.glassBg}" fill-opacity="${theme.glassOpacity}" stroke="${theme.border}" stroke-width="1"/>
+      <circle cx="16" cy="13" r="3.6" fill="${theme.gold}" fill-opacity="0.4" class="gold-beacon"/>
+      <circle cx="16" cy="13" r="3" fill="${theme.gold}"/>
+      <text x="29" y="16.5" font-family="${FONT_MONO}" font-size="9.6" font-weight="700" letter-spacing="1.4" fill="${theme.ink}">VIETNAM · UTC+07</text>
+    </g>
+
+    <g transform="translate(724, 24)">
+      <rect width="200" height="26" rx="13" fill="${theme.glassBg}" fill-opacity="${theme.glassOpacity}" stroke="${theme.border}" stroke-width="1"/>
+      <circle cx="16" cy="13" r="2.6" fill="${theme.sage}"/>
+      <text x="28" y="16.5" font-family="${FONT_MONO}" font-size="9.4" font-weight="600" letter-spacing="0.8" fill="${theme.inkSecondary}">LIVE SYNC · ${escapeXml(syncedDate)}</text>
+    </g>
+
+    <!-- Editorial Identity Lockup -->
+    <g transform="translate(38, 76)">
+      <!-- Custom Brushed-Gold Monogram Badge -->
+      <rect width="42" height="42" rx="10" fill="${theme.glassBg}" fill-opacity="0.88" stroke="${theme.borderBright}" stroke-width="1.1"/>
+      <path d="M 11 30 L 11 12 L 21 22 L 31 12 L 31 30" stroke="url(#h4-mono-${theme.id})" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="21" cy="28" r="1.7" fill="${theme.gold}"/>
+
+      <text x="56" y="17" font-family="${FONT_MONO}" font-size="10.8" font-weight="700" letter-spacing="1.8" fill="${theme.gold}">SOFTWARE ENGINEER  /  @${escapeXml(identity.handle.toUpperCase())}</text>
+      <text x="56" y="36" font-family="${FONT_SERIF}" font-size="14.5" font-style="italic" fill="${theme.inkSecondary}">Full-Stack Systems, Cross-Platform Flutter / .NET &amp; Applied AI</text>
+    </g>
+
+    <!-- Commanding Display Name -->
+    <text x="38" y="178" font-family="${FONT_SANS}" font-size="46" font-weight="800" letter-spacing="-1.3" fill="url(#h4-title-${theme.id})">${escapeXml(identity.name)}</text>
+
+    <!-- Concise Grounded Engineering Statement -->
+    <text x="40" y="210" font-family="${FONT_SANS}" font-size="14.2" font-weight="400" fill="${theme.inkSecondary}">Crafting clean architectures, responsive interfaces, and automated engineering workflows.</text>
+
+    <!-- Bottom Frosted Glass Telemetry Dock -->
+    <rect x="32" y="256" width="896" height="78" rx="14" fill="${theme.glassBg}" fill-opacity="${theme.glassOpacity}" stroke="${theme.border}" stroke-width="1"/>
+    <rect x="52" y="256.5" width="120" height="1.2" fill="url(#h4-spec-${theme.id})"/>
+    ${stripMarkup}
+  </g>
+
+  <!-- Crisp Machined Outer Bezel -->
+  <rect x="1" y="1" width="958" height="358" rx="20" stroke="${theme.borderBright}" stroke-width="1"/>
 </svg>
 `;
 }
 
-function renderLedgerSvg(config, data, theme, syncedDate) {
-  const activePct = Math.round((data.activeDays / 365) * 100);
+function renderActionButtonSvg(spec, theme) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${spec.width}" height="40" viewBox="0 0 ${spec.width} 40" fill="none" role="img" aria-label="${escapeXml(spec.label)}">
+  <defs>
+    <linearGradient id="b4-bg-${spec.id}-${theme.id}" x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${theme.cardBg}"/>
+      <stop offset="100%" stop-color="${theme.cardBgAlt}"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="${spec.width - 1.5}" height="38.5" rx="10" fill="url(#b4-bg-${spec.id}-${theme.id})" stroke="${theme.border}" stroke-width="1"/>
+  <rect x="16" y="0.75" width="${spec.width - 32}" height="1.2" fill="${spec.accent}" fill-opacity="0.55"/>
+  <g transform="translate(14, 12)">
+    ${spec.icon(spec.accent)}
+  </g>
+  <text x="38" y="24" font-family="${FONT_SANS}" font-size="12.2" font-weight="600" fill="${theme.ink}">${escapeXml(spec.title)}</text>
+  <text x="${spec.width - 14}" y="23.5" text-anchor="end" font-family="${FONT_MONO}" font-size="9.8" fill="${theme.inkMuted}">${escapeXml(spec.sub)}</text>
+</svg>
+`;
+}
+
+function renderStudioSvg(config, data, theme, syncedDate) {
   const dailyAvg = (data.annualContributions / 365).toFixed(1);
 
-  // Top-right minimalist Tufte sparkline (x=690..954, y=20..62)
-  const vel = data.monthlyVelocity;
-  const minV = Math.min(...vel.map((m) => m.value));
-  const maxV = Math.max(...vel.map((m) => m.value), minV + 1);
-  const spLeft = 696;
-  const spRight = 954;
-  const spTop = 24;
-  const spBot = 62;
+  // Top Panel: 12-Month Warm Gold Cadence Spline
+  const velocity = data.monthlyVelocity;
+  const maxVal = Math.max(...velocity.map((m) => m.value), 20);
+  const niceMax = Math.ceil(maxVal / 50) * 50;
+  const peakMonth = velocity.reduce(
+    (best, cur) => (cur.value > best.value ? cur : best),
+    velocity[0],
+  );
 
-  const spPts = vel.map((m, i) => ({
-    x: spLeft + (vel.length > 1 ? (i / (vel.length - 1)) * (spRight - spLeft) : 0),
-    y: spBot - ((m.value - minV) / (maxV - minV)) * (spBot - spTop),
+  const cLeft = 72;
+  const cRight = 906;
+  const cTop = 94;
+  const cBot = 196;
+  const cW = cRight - cLeft;
+  const cH = cBot - cTop;
+
+  const pts = velocity.map((m, i) => ({
+    x: cLeft + (velocity.length > 1 ? (i / (velocity.length - 1)) * cW : cW / 2),
+    y: cBot - (m.value / niceMax) * cH,
     ...m,
   }));
-  const sparkPath = buildSparkline(spPts);
-  const peakSp = spPts.reduce((b, c) => (c.value > b.value ? c : b), spPts[0]);
-  const lastSp = spPts[spPts.length - 1];
 
-  // Top 4 editorial KPI columns
-  const metrics = [
-    { val: formatNumber(data.annualContributions), lbl: "Contributions / 12m", sub: `~${dailyAvg} daily avg`, x: 0 },
-    { val: `${data.activeDays}d`, lbl: "Active Days", sub: `${activePct}% of year`, x: 174 },
-    { val: `${data.longestStreak}d`, lbl: "Longest Streak", sub: `best day · ${data.bestDay}`, x: 344 },
-    { val: `${data.totalRepositories}`, lbl: "Repositories", sub: `${data.pullRequests} PRs · ${formatNumber(data.totalCommits)} commits`, x: 504 },
-  ];
+  const peakPt =
+    pts.find((p) => p.label === peakMonth.label && p.value === peakMonth.value) ??
+    pts[0];
+  const lastPt = pts[pts.length - 1];
+  const { line: splineLine, area: splineArea } = buildMonotoneSpline(pts, cBot);
 
-  const metricsMarkup = metrics
-    .map(
-      (m, idx) => `
-      <g transform="translate(${m.x}, 10)">
-        ${idx > 0 ? `<line x1="-18" y1="6" x2="-18" y2="56" stroke="${theme.hairline}" stroke-width="1"/>` : ""}
-        <text x="0" y="28" font-family="${FONT_SANS}" font-size="25" font-weight="700" letter-spacing="-0.6" fill="${theme.ink}">${escapeXml(m.val)}</text>
-        <text x="0" y="45" font-family="${FONT_SERIF}" font-size="11.5" font-style="italic" fill="${theme.muted}">${escapeXml(m.lbl)}</text>
-        <text x="0" y="60" font-family="${FONT_MONO}" font-size="9.5" fill="${theme.subtle}">${escapeXml(m.sub)}</text>
-      </g>`,
-    )
+  const undertones = pts
+    .map((p) => {
+      const h = Math.max(3, cBot - p.y);
+      const isPeak = p === peakPt;
+      return `<rect x="${(p.x - 10).toFixed(1)}" y="${p.y.toFixed(1)}" width="20" height="${h.toFixed(1)}" rx="4" fill="${isPeak ? theme.gold : theme.borderBright}" fill-opacity="${isPeak ? "0.22" : "0.14"}"/>`;
+    })
     .join("");
 
-  // Left half: Proportional 4px hairline bar + 2x3 clean typographic language ledger
-  const langs = data.languages.slice(0, 6);
+  const gridLines = [0, 0.5, 1]
+    .map((r) => {
+      const y = cBot - r * cH;
+      const tick = Math.round(niceMax * r);
+      return `
+      <line x1="${cLeft}" y1="${y.toFixed(1)}" x2="${cRight}" y2="${y.toFixed(1)}" stroke="${theme.gridLine}" stroke-width="1" ${r > 0 ? 'stroke-dasharray="3 4"' : ""}/>
+      <text x="${cLeft - 10}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-family="${FONT_MONO}" font-size="9.5" fill="${theme.inkMuted}">${tick}</text>`;
+    })
+    .join("");
+
+  const monthLabels = pts
+    .map((p) => {
+      const isPeak = p === peakPt;
+      return `<text x="${p.x.toFixed(1)}" y="216" text-anchor="middle" font-family="${FONT_MONO}" font-size="9.5" font-weight="${isPeak ? "700" : "400"}" fill="${isPeak ? theme.gold : theme.inkMuted}">${escapeXml(p.label)}</text>`;
+    })
+    .join("");
+
+  // Bottom-Left Panel: Polyglot Language Bar + Clean Tactile Rows
+  const langs = data.languages.slice(0, 5);
   const totalLang = langs.reduce((sum, l) => sum + l.count, 0) || 1;
-  const barW = 436;
+  const maxLang = Math.max(...langs.map((l) => l.count), 1);
+
+  const barW = 414;
   let barOffset = 0;
-  const barSegs = langs
+  const segs = langs
     .map((l, idx) => {
       const w =
         idx === langs.length - 1
-          ? Math.max(3, barW - barOffset)
-          : Math.max(3, Math.round((l.count / totalLang) * barW));
+          ? Math.max(4, barW - barOffset)
+          : Math.max(4, Math.round((l.count / totalLang) * barW));
       const x = barOffset;
       barOffset += w;
-      return `<rect x="${x}" y="0" width="${Math.max(2, w - 2)}" height="4" rx="1.5" fill="${l.color}"/>`;
+      return `<rect x="${x}" y="0" width="${Math.max(2, w - 2.5)}" height="7" rx="3" fill="${l.color}"/>`;
     })
     .join("");
 
-  const langGrid = langs
+  const langRows = langs
     .map((l, idx) => {
-      const col = idx % 2;
-      const row = Math.floor(idx / 2);
-      const x = col * 234;
-      const y = 166 + row * 26;
+      const y = 330 + idx * 26;
       const pct = ((l.count / totalLang) * 100).toFixed(1);
+      const fillW = Math.max(8, Math.round((l.count / maxLang) * 150));
       return `
-      <g transform="translate(${x}, ${y})">
-        <circle cx="4" cy="-3.5" r="3" fill="${l.color}"/>
-        <text x="15" y="0" font-family="${FONT_SANS}" font-size="12.5" font-weight="500" fill="${theme.inkSoft}">${escapeXml(l.name)}</text>
-        <text x="196" y="0" text-anchor="end" font-family="${FONT_MONO}" font-size="11" font-weight="600" fill="${theme.ink}">${pct}%</text>
+      <g transform="translate(52, ${y})">
+        <circle cx="4" cy="0" r="3.8" fill="${l.color}"/>
+        <text x="17" y="4" font-family="${FONT_SANS}" font-size="12.5" font-weight="600" fill="${theme.ink}">${escapeXml(l.name)}</text>
+        <rect x="132" y="-3" width="150" height="5.5" rx="2.75" fill="${theme.trackBg}"/>
+        <rect x="132" y="-3" width="${fillW}" height="5.5" rx="2.75" fill="${l.color}"/>
+        <text x="348" y="4" text-anchor="end" font-family="${FONT_MONO}" font-size="11.2" font-weight="700" fill="${theme.ink}">${pct}%</text>
+        <text x="414" y="4" text-anchor="end" font-family="${FONT_MONO}" font-size="10.5" fill="${theme.inkMuted}">${formatNumber(l.count)}</text>
       </g>`;
     })
     .join("");
 
-  // Right half: Live recent activity ledger
-  const activityRows = (data.recentActivity ?? [])
-    .slice(0, 3)
+  // Bottom-Right Panel: Live Activity Timeline
+  const activities = (data.recentActivity ?? []).slice(0, 3);
+  const timelineRows = activities
     .map((act, idx) => {
-      const y = 148 + idx * 30;
-      const color = LANGUAGE_COLORS.get(act.lang) ?? theme.accent;
+      const y = 310 + idx * 46;
+      const color = LANGUAGE_COLORS.get(act.lang) ?? theme.gold;
       return `
-      <g transform="translate(496, ${y})">
-        <circle cx="4" cy="-3.5" r="2.8" fill="${color}"/>
-        <text x="16" y="0" font-family="${FONT_MONO}" font-size="11.5" font-weight="600" fill="${theme.ink}">${escapeXml(truncate(act.repo, 15))}</text>
-        <text x="128" y="0" font-family="${FONT_SANS}" font-size="11.8" fill="${theme.muted}">${escapeXml(truncate(act.detail, 36))}</text>
-        <text x="464" y="0" text-anchor="end" font-family="${FONT_MONO}" font-size="10" fill="${theme.subtle}">${escapeXml(act.meta)}</text>
-        ${idx < 2 ? `<line x1="0" y1="11" x2="464" y2="11" stroke="${theme.hairline}" stroke-width="1" stroke-opacity="0.7"/>` : ""}
+      <g transform="translate(524, ${y})">
+        <circle cx="6" cy="8" r="4.5" fill="${theme.cardBg}" stroke="${color}" stroke-width="2"/>
+        <text x="24" y="9" font-family="${FONT_MONO}" font-size="12" font-weight="700" fill="${theme.ink}">${escapeXml(truncate(act.repo, 20))}</text>
+        <rect x="306" y="-4" width="80" height="20" rx="6" fill="${theme.pillBg}" stroke="${theme.borderSubtle}" stroke-width="1"/>
+        <text x="346" y="9.5" text-anchor="middle" font-family="${FONT_MONO}" font-size="9.2" font-weight="600" fill="${theme.gold}">${escapeXml(act.meta)}</text>
+        <text x="24" y="27" font-family="${FONT_SANS}" font-size="11.5" fill="${theme.inkSecondary}">${escapeXml(truncate(act.detail, 42))}</text>
       </g>`;
     })
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="248" viewBox="0 0 960 248" fill="none" role="img" aria-label="Live Activity and Language Ledger">
-  <!-- Top Hairline -->
-  <line x1="0" y1="1" x2="960" y2="1" stroke="${theme.hairline}" stroke-width="1"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="474" viewBox="0 0 960 474" fill="none" role="img" aria-label="Live Engineering Cadence and Activity Studio">
+  <defs>
+    <linearGradient id="st-bg-${theme.id}" x1="0" y1="0" x2="960" y2="474" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${theme.bgTop}"/>
+      <stop offset="100%" stop-color="${theme.bgBot}"/>
+    </linearGradient>
+    <linearGradient id="st-line-${theme.id}" x1="${cLeft}" y1="0" x2="${cRight}" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${theme.terracotta}"/>
+      <stop offset="52%" stop-color="${theme.gold}"/>
+      <stop offset="100%" stop-color="${theme.sage}"/>
+    </linearGradient>
+    <linearGradient id="st-area-${theme.id}" x1="0" y1="${cTop}" x2="0" y2="${cBot}" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${theme.gold}" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="${theme.gold}" stop-opacity="0.01"/>
+    </linearGradient>
+  </defs>
 
-  <!-- Top Metrics Strip -->
-  ${metricsMarkup}
+  <style>
+    @keyframes dotRipple {
+      0% { transform: scale(1); opacity: 0.72; }
+      75% { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .st-live-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dotRipple 2.8s ease-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .st-live-ring { animation: none; }
+    }
+  </style>
 
-  <!-- Minimalist 12-Month Velocity Sparkline (Right) -->
-  <line x1="676" y1="16" x2="676" y2="66" stroke="${theme.hairline}" stroke-width="1"/>
-  <text x="696" y="17" font-family="${FONT_MONO}" font-size="9" font-weight="600" letter-spacing="1.2" fill="${theme.subtle}">12M CADENCE</text>
-  <text x="954" y="17" text-anchor="end" font-family="${FONT_MONO}" font-size="9" fill="${theme.accent}">PEAK ${escapeXml(peakSp.label.toUpperCase())} (${peakSp.value})</text>
-  <line x1="${spLeft}" y1="${spBot}" x2="${spRight}" y2="${spBot}" stroke="${theme.hairline}" stroke-width="1" stroke-dasharray="2 4"/>
-  <path d="${sparkPath}" stroke="${theme.accent}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <circle cx="${peakSp.x.toFixed(1)}" cy="${peakSp.y.toFixed(1)}" r="2.6" fill="${theme.sparkDotBg}" stroke="${theme.accent}" stroke-width="1.5"/>
-  <circle cx="${lastSp.x.toFixed(1)}" cy="${lastSp.y.toFixed(1)}" r="2.8" fill="${theme.accent}"/>
-  <text x="${spLeft}" y="74" font-family="${FONT_MONO}" font-size="8.6" fill="${theme.subtle}">${escapeXml(vel[0]?.label ?? "")}</text>
-  <text x="${spRight}" y="74" text-anchor="end" font-family="${FONT_MONO}" font-size="8.6" fill="${theme.subtle}">${escapeXml(vel[vel.length - 1]?.label ?? "")}</text>
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="958" height="472" rx="18" fill="url(#st-bg-${theme.id})" stroke="${theme.border}" stroke-width="1"/>
 
-  <!-- Mid Horizontal Rule -->
-  <line x1="0" y1="88" x2="960" y2="88" stroke="${theme.hairline}" stroke-width="1"/>
+  <!-- TOP BENTO PANEL: 12-Month Rhythm & Cadence -->
+  <rect x="28" y="28" width="904" height="206" rx="14" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+  <rect x="52" y="28.5" width="54" height="2" rx="1" fill="${theme.gold}"/>
+  <text x="52" y="57" font-family="${FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.5" fill="${theme.ink}">01 / ANNUAL RHYTHM &amp; VELOCITY</text>
+  <text x="52" y="74" font-family="${FONT_SERIF}" font-size="12" font-style="italic" fill="${theme.inkMuted}">Trailing 12-month commit cadence across public &amp; private repositories</text>
 
-  <!-- Center Vertical Rule -->
-  <line x1="466" y1="104" x2="466" y2="226" stroke="${theme.hairline}" stroke-width="1"/>
+  <rect x="656" y="44" width="112" height="22" rx="6" fill="${theme.pillBg}" stroke="${theme.borderSubtle}" stroke-width="1"/>
+  <text x="712" y="58.5" text-anchor="middle" font-family="${FONT_MONO}" font-size="9.5" font-weight="600" fill="${theme.inkSecondary}">AVG ~${dailyAvg} / DAY</text>
 
-  <!-- Bottom-Left: Language Ratio Ledger -->
-  <text x="0" y="114" font-family="${FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="${theme.subtle}">LANGUAGES</text>
-  <text x="436" y="114" text-anchor="end" font-family="${FONT_MONO}" font-size="9" fill="${theme.subtle}">PUBLIC + PRIVATE</text>
-  <g transform="translate(0, 128)">
-    ${barSegs}
+  <rect x="778" y="44" width="130" height="22" rx="6" fill="${theme.pillBg}" stroke="${theme.borderSubtle}" stroke-width="1"/>
+  <text x="843" y="58.5" text-anchor="middle" font-family="${FONT_MONO}" font-size="9.5" font-weight="700" fill="${theme.gold}">PEAK: ${escapeXml(peakMonth.label.toUpperCase())} (${peakMonth.value})</text>
+
+  ${gridLines}
+  ${undertones}
+  <path d="${splineArea}" fill="url(#st-area-${theme.id})"/>
+  <path d="${splineLine}" stroke="url(#st-line-${theme.id})" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <circle cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="4.2" fill="${theme.cardBg}" stroke="${theme.gold}" stroke-width="2.2"/>
+  <circle cx="${lastPt.x.toFixed(1)}" cy="${lastPt.y.toFixed(1)}" r="4.8" fill="${theme.sage}" fill-opacity="0.35" class="st-live-ring"/>
+  <circle cx="${lastPt.x.toFixed(1)}" cy="${lastPt.y.toFixed(1)}" r="3.6" fill="${theme.sage}"/>
+  ${monthLabels}
+
+  <!-- BOTTOM-LEFT BENTO PANEL: Language Craft -->
+  <rect x="28" y="250" width="462" height="198" rx="14" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+  <rect x="52" y="250.5" width="48" height="2" rx="1" fill="${theme.terracotta}"/>
+  <text x="52" y="278" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="${theme.ink}">02 / LANGUAGE FOOTPRINT</text>
+  <text x="466" y="278" text-anchor="end" font-family="${FONT_MONO}" font-size="9.2" fill="${theme.inkMuted}">PUBLIC + PRIVATE</text>
+
+  <g transform="translate(52, 294)">
+    ${segs}
   </g>
-  ${langGrid}
+  ${langRows}
 
-  <!-- Bottom-Right: Live Recent Activity -->
-  <text x="496" y="114" font-family="${FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="${theme.subtle}">RECENT ACTIVITY</text>
-  <text x="960" y="114" text-anchor="end" font-family="${FONT_MONO}" font-size="9" fill="${theme.subtle}">LIVE · ${escapeXml(syncedDate)}</text>
-  ${activityRows}
+  <!-- BOTTOM-RIGHT BENTO PANEL: Live Activity Feed -->
+  <rect x="506" y="250" width="426" height="198" rx="14" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+  <rect x="524" y="250.5" width="48" height="2" rx="1" fill="${theme.sage}"/>
+  <text x="524" y="278" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="${theme.ink}">03 / LIVE ACTIVITY LOG</text>
+  <text x="910" y="278" text-anchor="end" font-family="${FONT_MONO}" font-size="9.2" fill="${theme.inkMuted}">SYNCED ${escapeXml(syncedDate)}</text>
 
-  <!-- Bottom Hairline -->
-  <line x1="0" y1="246" x2="960" y2="246" stroke="${theme.hairline}" stroke-width="1"/>
+  <!-- Architectural Timeline Rail -->
+  <line x1="530" y1="318" x2="530" y2="412" stroke="${theme.border}" stroke-width="1.2" stroke-dasharray="2 3"/>
+  ${timelineRows}
 </svg>
 `;
+}
+
+function renderGallerySvg(config, data, theme) {
+  const langCountMap = new Map(
+    (data.languages ?? []).map((l) => [l.name.toLowerCase(), l.count]),
+  );
+  const tracks = (data.featuredTracks ?? config.engineeringTracks)
+    .slice(0, 4)
+    .map((track) => {
+      const liveCount = langCountMap.get(String(track.language).toLowerCase());
+      if (
+        liveCount &&
+        track.visibility === "PRIVATE LAB" &&
+        String(track.metric).includes("commits")
+      ) {
+        return { ...track, metric: `${formatNumber(liveCount)}+ commits` };
+      }
+      return track;
+    });
+
+  const icons = [
+    (c) =>
+      `<rect x="3" y="1" width="10" height="14" rx="2" stroke="${c}" stroke-width="1.4" fill="none"/><circle cx="8" cy="12" r="1" fill="${c}"/>`,
+    (c) =>
+      `<path d="M 3 5 L 8 2 L 13 5 L 13 11 L 8 14 L 3 11 Z" stroke="${c}" stroke-width="1.4" fill="none"/><circle cx="8" cy="8" r="2" fill="${c}"/>`,
+    (c) =>
+      `<path d="M 8 1 L 9.8 6.2 L 15 8 L 9.8 9.8 L 8 15 L 6.2 9.8 L 1 8 L 6.2 6.2 Z" stroke="${c}" stroke-width="1.3" fill="${c}" fill-opacity="0.22"/>`,
+    (c) =>
+      `<path d="M 3.5 4.5 L 7.5 8 L 3.5 11.5 M 8.5 11.5 L 12.5 11.5" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+  ];
+
+  const cards = tracks
+    .map((item, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const x = 28 + col * 460;
+      const y = 62 + row * 118;
+      const lines = wrapText(item.summary, 54, 2);
+      const color = LANGUAGE_COLORS.get(item.language) ?? theme.gold;
+      const repoX = Math.round(58 + Math.max(30, item.language.length * 6.5 + 10));
+
+      const badgeColor =
+        item.visibility === "OPEN SOURCE" || item.visibility === "PUBLIC REPO"
+          ? theme.sage
+          : item.visibility === "COLLAB"
+            ? theme.gold
+            : theme.inkSecondary;
+
+      return `
+      <g transform="translate(${x}, ${y})">
+        <rect width="444" height="104" rx="14" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+        <rect x="20" y="0.5" width="44" height="1.8" rx="0.9" fill="${color}"/>
+
+        <!-- Tactile Domain Icon Tile -->
+        <rect x="16" y="16" width="28" height="28" rx="8" fill="${theme.pillBg}" stroke="${theme.borderSubtle}" stroke-width="1"/>
+        <g transform="translate(22, 22)">${icons[idx % icons.length](color)}</g>
+
+        <text x="54" y="31" font-family="${FONT_SANS}" font-size="13.8" font-weight="700" fill="${theme.ink}">${escapeXml(truncate(item.name, 29))}</text>
+        <rect x="336" y="16" width="92" height="20" rx="6" fill="${theme.pillBg}" stroke="${theme.borderSubtle}" stroke-width="1"/>
+        <text x="382" y="29.5" text-anchor="middle" font-family="${FONT_MONO}" font-size="8.6" font-weight="700" letter-spacing="0.6" fill="${badgeColor}">${escapeXml(item.visibility)}</text>
+
+        <text x="54" y="52" font-family="${FONT_SANS}" font-size="11.4" fill="${theme.inkSecondary}">${escapeXml(lines[0] ?? "")}</text>
+        <text x="54" y="68" font-family="${FONT_SANS}" font-size="11.4" fill="${theme.inkSecondary}">${escapeXml(lines[1] ?? "")}</text>
+
+        <circle cx="58" cy="87" r="3.4" fill="${color}"/>
+        <text x="67" y="90.5" font-family="${FONT_MONO}" font-size="10" font-weight="700" fill="${theme.ink}">${escapeXml(item.language)}</text>
+        <text x="${repoX + 12}" y="90.5" font-family="${FONT_MONO}" font-size="10" fill="${theme.inkMuted}">· ${escapeXml(truncate(item.repo, 22))}</text>
+        <text x="426" y="90.5" text-anchor="end" font-family="${FONT_MONO}" font-size="10" font-weight="700" fill="${theme.gold}">${escapeXml(item.metric)}</text>
+      </g>`;
+    })
+    .join("");
+
+  // Hardware-inspired tactile tech stack chips flush from x=28 to x=932 (total width = 904)
+  const chips = [
+    { label: "Flutter · Dart", color: "#3EB5A3", w: 112 },
+    { label: "C# · .NET", color: "#5DB075", w: 92 },
+    { label: "Python · RAG", color: "#648DC4", w: 108 },
+    { label: "TypeScript · React", color: "#7AA2D4", w: 138 },
+    { label: "Node.js", color: "#E0B074", w: 74 },
+    { label: "PostgreSQL · MySQL", color: "#648DC4", w: 142 },
+    { label: "Docker", color: "#5BB1C2", w: 72 },
+    { label: "AWS · Azure · GCP", color: "#D4845E", w: 130 },
+  ];
+  // Sum of chip widths = 868; 7 gaps = (904 - 868) / 7 = 5.14 -> wait, let's check exact sum!
+  const chipSum = chips.reduce((s, c) => s + c.w, 0);
+  const chipGap = (904 - chipSum) / (chips.length - 1);
+
+  let chipX = 28;
+  const chipMarkup = chips
+    .map((ch) => {
+      const x = chipX;
+      chipX += ch.w + chipGap;
+      return `
+      <g transform="translate(${x.toFixed(1)}, 306)">
+        <rect width="${ch.w}" height="28" rx="8" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+        <circle cx="12" cy="14" r="3" fill="${ch.color}"/>
+        <text x="21" y="17.8" font-family="${FONT_MONO}" font-size="9.6" font-weight="600" fill="${theme.inkSecondary}">${escapeXml(ch.label)}</text>
+      </g>`;
+    })
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="356" viewBox="0 0 960 356" fill="none" role="img" aria-label="Selected Systems and Core Stack Gallery">
+  <defs>
+    <linearGradient id="g4-bg-${theme.id}" x1="0" y1="0" x2="960" y2="356" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${theme.bgTop}"/>
+      <stop offset="100%" stop-color="${theme.bgBot}"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="354" rx="18" fill="url(#g4-bg-${theme.id})" stroke="${theme.border}" stroke-width="1"/>
+
+  <rect x="28" y="25" width="8" height="8" rx="2" fill="${theme.gold}"/>
+  <text x="44" y="33" font-family="${FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.6" fill="${theme.ink}">04 / SELECTED WORK &amp; PRODUCTION STACK</text>
+  <text x="932" y="33" text-anchor="end" font-family="${FONT_MONO}" font-size="9.8" letter-spacing="0.8" fill="${theme.inkMuted}">PINNED REPOSITORIES  ·  PRIVATE ENGINEERING LABS</text>
+
+  ${cards}
+
+  <line x1="28" y1="292" x2="932" y2="292" stroke="${theme.borderSubtle}" stroke-width="1"/>
+  ${chipMarkup}
+</svg>
+`;
+}
+
+function renderContribHeaderSvg(theme) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="44" viewBox="0 0 960 44" fill="none" role="img" aria-label="3D Contribution Skyline Header">
+  <rect x="1" y="1" width="958" height="42" rx="12" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+  <rect x="20" y="18" width="8" height="8" rx="2" fill="${theme.terracotta}"/>
+  <text x="36" y="26" font-family="${FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.6" fill="${theme.ink}">05 / 3D CONTRIBUTION SKYLINE</text>
+  <text x="940" y="26" text-anchor="end" font-family="${FONT_MONO}" font-size="9.8" letter-spacing="0.8" fill="${theme.inkMuted}">AUTOMATED DAILY RENDER · ADAPTIVE THEME</text>
+</svg>
+`;
+}
+
+function renderFooterSvg(config, theme, syncedDate) {
+  const { identity } = config;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="66" viewBox="0 0 960 66" fill="none" role="img" aria-label="Profile Closing Signature">
+  <defs>
+    <linearGradient id="f4-wave-${theme.id}" x1="470" y1="0" x2="730" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${theme.gold}" stop-opacity="0"/>
+      <stop offset="48%" stop-color="${theme.gold}" stop-opacity="0.9"/>
+      <stop offset="78%" stop-color="${theme.terracotta}" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="${theme.terracotta}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes f4Shift {
+      from { stroke-dashoffset: 52; }
+      to { stroke-dashoffset: 0; }
+    }
+    .f4-sig {
+      stroke-dasharray: 8 8;
+      animation: f4Shift 3s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .f4-sig { animation: none; }
+    }
+  </style>
+
+  <rect x="1" y="1" width="958" height="64" rx="14" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+  <circle cx="28" cy="27" r="3" fill="${theme.gold}"/>
+  <text x="41" y="31" font-family="${FONT_MONO}" font-size="10.8" font-weight="700" letter-spacing="1.2" fill="${theme.ink}">${escapeXml(identity.name.toUpperCase())}  ·  @${escapeXml(identity.handle.toUpperCase())}</text>
+  <text x="41" y="48" font-family="${FONT_SERIF}" font-size="11.5" font-style="italic" fill="${theme.inkMuted}">Built with Node.js, GitHub GraphQL API &amp; adaptive vector pipelines</text>
+
+  <path d="M 480 33 L 544 33 L 556 20 L 568 46 L 580 24 L 592 39 L 604 33 L 728 33" stroke="url(#f4-wave-${theme.id})" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="f4-sig"/>
+
+  <text x="932" y="30" text-anchor="end" font-family="${FONT_MONO}" font-size="10.2" font-weight="700" fill="${theme.gold}">${escapeXml(identity.location.toUpperCase())} · ${escapeXml(identity.utcOffset)}</text>
+  <text x="932" y="47" text-anchor="end" font-family="${FONT_MONO}" font-size="9.4" fill="${theme.inkMuted}">SYNCED ${escapeXml(syncedDate)}</text>
+</svg>
+`;
+}
+
+function getActionButtonSpecs(theme) {
+  return [
+    {
+      id: "linkedin",
+      label: "LinkedIn",
+      title: "LinkedIn",
+      sub: "Connect",
+      width: 170,
+      accent: theme.gold,
+      icon: (c) =>
+        `<rect x="1" y="1" width="14" height="14" rx="2.5" stroke="${c}" stroke-width="1.4" fill="none"/><circle cx="4.8" cy="4.8" r="1.1" fill="${c}"/><line x1="4.8" y1="7.2" x2="4.8" y2="11.8" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/><path d="M 7.8 11.8 L 7.8 7.5 C 7.8 6.8 8.4 6.5 9.2 6.5 C 10.2 6.5 11.2 7.1 11.2 8.4 L 11.2 11.8" stroke="${c}" stroke-width="1.5" stroke-linecap="round" fill="none"/>`,
+    },
+    {
+      id: "email",
+      label: "Email",
+      title: "Email",
+      sub: "trungnamnguyen456",
+      width: 222,
+      accent: theme.sage,
+      icon: (c) =>
+        `<rect x="1" y="2.5" width="14" height="11" rx="2" stroke="${c}" stroke-width="1.4" fill="none"/><path d="M 2 4 L 8 8.5 L 14 4" stroke="${c}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    },
+    {
+      id: "discord",
+      label: "Discord",
+      title: "Discord",
+      sub: "Community",
+      width: 180,
+      accent: theme.terracotta,
+      icon: (c) =>
+        `<path d="M 3 4.2 C 5.8 2.8 10.2 2.8 13 4.2 L 14.4 11.2 C 12.6 12.6 10.8 13 9.8 13 L 9 11.6 M 3 4.2 L 1.6 11.2 C 3.4 12.6 5.2 13 6.2 13 L 7 11.6" stroke="${c}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="5.8" cy="8.4" r="1.1" fill="${c}"/><circle cx="10.2" cy="8.4" r="1.1" fill="${c}"/>`,
+    },
+    {
+      id: "instagram",
+      label: "Instagram",
+      title: "Instagram",
+      sub: "@apirl._s1xteen_",
+      width: 220,
+      accent: theme.stone,
+      icon: (c) =>
+        `<rect x="1.5" y="1.5" width="13" height="13" rx="3.5" stroke="${c}" stroke-width="1.4" fill="none"/><circle cx="8" cy="8" r="3" stroke="${c}" stroke-width="1.4" fill="none"/><circle cx="11.6" cy="4.4" r="0.9" fill="${c}"/>`,
+    },
+  ];
 }
 
 async function main() {
   const config = JSON.parse(await readFile(CONFIG_PATH, "utf8"));
   const token = process.env.PROFILE_STATS_TOKEN || process.env.GITHUB_TOKEN || "";
   const syncedDate = getSyncedDate(config.identity.timezone);
+
+  const [darkCoverBuf, lightCoverBuf] = await Promise.all([
+    readFile(path.join(ART_DIR, "cover-dark.jpg")),
+    readFile(path.join(ART_DIR, "cover-light.jpg")),
+  ]);
+  const covers = {
+    dark: `data:image/jpeg;base64,${darkCoverBuf.toString("base64")}`,
+    light: `data:image/jpeg;base64,${lightCoverBuf.toString("base64")}`,
+  };
 
   let telemetry;
   if (token) {
@@ -637,13 +1142,13 @@ async function main() {
       );
       telemetry = {
         source: "local-verified-snapshot",
-        ...(await parseLocal3DSnapshot(config)),
+        ...(await parseLocalSnapshot(config)),
       };
     }
   } else {
     telemetry = {
       source: "local-verified-snapshot",
-      ...(await parseLocal3DSnapshot(config)),
+      ...(await parseLocalSnapshot(config)),
     };
     console.log(
       `[profile] Generated from verified local snapshot (${telemetry.annualContributions} contributions).`,
@@ -653,17 +1158,41 @@ async function main() {
   await mkdir(OUTPUT_DIR, { recursive: true });
 
   for (const theme of [THEMES.dark, THEMES.light]) {
+    const buttonWrites = getActionButtonSpecs(theme).map((spec) =>
+      writeFile(
+        path.join(OUTPUT_DIR, `btn-${spec.id}-${theme.id}.svg`),
+        renderActionButtonSvg(spec, theme),
+        "utf8",
+      ),
+    );
+
     await Promise.all([
       writeFile(
-        path.join(OUTPUT_DIR, `masthead-${theme.id}.svg`),
-        renderMastheadSvg(config, telemetry, theme, syncedDate),
+        path.join(OUTPUT_DIR, `hero-${theme.id}.svg`),
+        renderHeroSvg(config, telemetry, theme, syncedDate, covers[theme.id]),
         "utf8",
       ),
       writeFile(
-        path.join(OUTPUT_DIR, `ledger-${theme.id}.svg`),
-        renderLedgerSvg(config, telemetry, theme, syncedDate),
+        path.join(OUTPUT_DIR, `studio-${theme.id}.svg`),
+        renderStudioSvg(config, telemetry, theme, syncedDate),
         "utf8",
       ),
+      writeFile(
+        path.join(OUTPUT_DIR, `gallery-${theme.id}.svg`),
+        renderGallerySvg(config, telemetry, theme),
+        "utf8",
+      ),
+      writeFile(
+        path.join(OUTPUT_DIR, `section-contrib-${theme.id}.svg`),
+        renderContribHeaderSvg(theme),
+        "utf8",
+      ),
+      writeFile(
+        path.join(OUTPUT_DIR, `footer-${theme.id}.svg`),
+        renderFooterSvg(config, theme, syncedDate),
+        "utf8",
+      ),
+      ...buttonWrites,
     ]);
   }
 
@@ -673,7 +1202,7 @@ async function main() {
     "utf8",
   );
 
-  console.log(`[profile] Rendered 4 minimalist editorial SVGs into ${OUTPUT_DIR}`);
+  console.log(`[profile] Rendered 18 v4 Obsidian & Gold SVGs into ${OUTPUT_DIR}`);
 }
 
 main().catch((error) => {

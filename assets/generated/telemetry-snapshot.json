@@ -1,7 +1,7 @@
 {
   "syncedDate": "2026-12-20",
-  "source": "github-graphql-live",
-  "annualContributions": 1888,
+  "source": "local-verified-snapshot",
+  "annualContributions": 1929,
   "totalCommits": 2159,
   "totalRepositories": 19,
   "pullRequests": 12,
@@ -56,54 +56,97 @@
     },
     {
       "label": "Dec",
-      "value": 103
+      "value": 99
     }
   ],
   "languages": [
     {
       "name": "Dart",
-      "count": 267,
-      "color": "#3CAEA3"
+      "count": 266,
+      "color": "#3EB5A3"
     },
     {
       "name": "C#",
-      "count": 211,
-      "color": "#5FA777"
+      "count": 210,
+      "color": "#5DB075"
     },
     {
       "name": "Python",
-      "count": 148,
-      "color": "#5B84B1"
+      "count": 147,
+      "color": "#648DC4"
     },
     {
       "name": "JavaScript",
-      "count": 113,
-      "color": "#D9B44A"
+      "count": 112,
+      "color": "#E0B074"
     },
     {
       "name": "TypeScript",
       "count": 59,
-      "color": "#6C9BCF"
+      "color": "#7AA2D4"
+    },
+    {
+      "name": "Other",
+      "count": 6,
+      "color": "#7A7A82"
     }
   ],
   "recentActivity": [
     {
       "repo": "MingoUwU",
-      "detail": "Public repository update",
+      "detail": "Obsidian & Gold editorial profile UI",
       "lang": "JavaScript",
-      "meta": "Dec 20"
+      "meta": "Active"
     },
     {
-      "repo": "cake-store",
-      "detail": "Public repository update",
-      "lang": "TypeScript",
-      "meta": "Dec 19"
+      "repo": "dart-lab",
+      "detail": "Flutter cross-platform architecture",
+      "lang": "Dart",
+      "meta": "266 commits"
     },
     {
-      "repo": "Kahoot",
-      "detail": "Public repository update",
-      "lang": "JavaScript",
-      "meta": "Oct 05"
+      "repo": "csharp-lab",
+      "detail": ".NET clean services & data layer",
+      "lang": "C#",
+      "meta": "210 commits"
+    }
+  ],
+  "featuredTracks": [
+    {
+      "name": "Flutter Cross-Platform",
+      "repo": "dart-lab",
+      "visibility": "PRIVATE LAB",
+      "language": "Dart",
+      "color": "#3EB5A3",
+      "metric": "266+ commits",
+      "summary": "Modular Flutter architecture, predictable state orchestration, and native device integrations."
+    },
+    {
+      "name": ".NET Backend Systems",
+      "repo": "csharp-lab",
+      "visibility": "PRIVATE LAB",
+      "language": "C#",
+      "color": "#5DB075",
+      "metric": "210+ commits",
+      "summary": "Typed C# / .NET services, clean-architecture boundaries, and relational data modeling."
+    },
+    {
+      "name": "Applied AI & RAG Workflows",
+      "repo": "Model_RAG_MenuGreen",
+      "visibility": "COLLAB",
+      "language": "Python",
+      "color": "#648DC4",
+      "metric": "147+ commits",
+      "summary": "Retrieval-augmented generation pipelines, document indexing, and Python inference services."
+    },
+    {
+      "name": "Adaptive Profile Engine",
+      "repo": "MingoUwU/MingoUwU",
+      "visibility": "OPEN SOURCE",
+      "language": "JavaScript",
+      "color": "#E0B074",
+      "metric": "CI/CD Live",
+      "summary": "Zero-dependency Node.js GraphQL collector & adaptive Dark/Light SVG renderer via Actions."
     }
   ]
 }

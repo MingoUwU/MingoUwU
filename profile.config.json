@@ -76,40 +76,40 @@
   ],
   "engineeringTracks": [
     {
-      "name": "Cross-Platform Flutter Systems",
+      "name": "Flutter Cross-Platform",
       "repo": "dart-lab",
       "visibility": "PRIVATE LAB",
       "language": "Dart",
-      "color": "#00B4AB",
-      "metric": "264+ commits",
-      "summary": "Modular Flutter architecture, state orchestration, responsive layouts, and native device integrations."
+      "color": "#3EB5A3",
+      "metric": "266+ commits",
+      "summary": "Modular Flutter architecture, predictable state orchestration, and native device integrations."
     },
     {
-      "name": ".NET Backend & Clean Architecture",
+      "name": ".NET Backend Systems",
       "repo": "csharp-lab",
       "visibility": "PRIVATE LAB",
       "language": "C#",
-      "color": "#178600",
-      "metric": "209+ commits",
-      "summary": "Typed C# / .NET services, domain-driven patterns, relational data modeling, and scalable API design."
+      "color": "#5DB075",
+      "metric": "210+ commits",
+      "summary": "Typed C# / .NET services, clean-architecture boundaries, and relational data modeling."
     },
     {
       "name": "Applied AI & RAG Workflows",
       "repo": "Model_RAG_MenuGreen",
       "visibility": "COLLAB",
       "language": "Python",
-      "color": "#3572A5",
-      "metric": "146+ commits",
+      "color": "#648DC4",
+      "metric": "147+ commits",
       "summary": "Retrieval-augmented generation pipelines, document indexing, and Python inference services."
     },
     {
-      "name": "Automated Telemetry Engine",
+      "name": "Adaptive Profile Engine",
       "repo": "MingoUwU/MingoUwU",
       "visibility": "OPEN SOURCE",
       "language": "JavaScript",
-      "color": "#F1E05A",
+      "color": "#E0B074",
       "metric": "CI/CD Live",
-      "summary": "Zero-dependency Node.js GraphQL collector & adaptive Dark/Light vector renderer synced via GitHub Actions."
+      "summary": "Zero-dependency Node.js GraphQL collector & adaptive Dark/Light SVG renderer via Actions."
     }
   ],
   "fallbackSnapshot": {

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="40" viewBox="0 0 220 40" fill="none" role="img" aria-label="Instagram">
+  <defs>
+    <linearGradient id="b4-bg-instagram-dark" x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14161B"/>
+      <stop offset="100%" stop-color="#0F1014"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="218.5" height="38.5" rx="10" fill="url(#b4-bg-instagram-dark)" stroke="#252830" stroke-width="1"/>
+  <rect x="16" y="0.75" width="188" height="1.2" fill="#B8B5AD" fill-opacity="0.55"/>
+  <g transform="translate(14, 12)">
+    <rect x="1.5" y="1.5" width="13" height="13" rx="3.5" stroke="#B8B5AD" stroke-width="1.4" fill="none"/><circle cx="8" cy="8" r="3" stroke="#B8B5AD" stroke-width="1.4" fill="none"/><circle cx="11.6" cy="4.4" r="0.9" fill="#B8B5AD"/>
+  </g>
+  <text x="38" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600" fill="#F5F4F0">Instagram</text>
+  <text x="206" y="23.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" fill="#7E7E7A">@apirl._s1xteen_</text>
+</svg>

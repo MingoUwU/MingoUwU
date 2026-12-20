@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="474" viewBox="0 0 960 474" fill="none" role="img" aria-label="Live Engineering Cadence and Activity Studio">
+  <defs>
+    <linearGradient id="st-bg-dark" x1="0" y1="0" x2="960" y2="474" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111216"/>
+      <stop offset="100%" stop-color="#0A0B0E"/>
+    </linearGradient>
+    <linearGradient id="st-line-dark" x1="72" y1="0" x2="906" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E06D53"/>
+      <stop offset="52%" stop-color="#E0B074"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+    <linearGradient id="st-area-dark" x1="0" y1="94" x2="0" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0B074" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#E0B074" stop-opacity="0.01"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes dotRipple {
+      0% { transform: scale(1); opacity: 0.72; }
+      75% { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .st-live-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dotRipple 2.8s ease-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .st-live-ring { animation: none; }
+    }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="958" height="472" rx="18" fill="url(#st-bg-dark)" stroke="#252830" stroke-width="1"/>
+
+  <!-- TOP BENTO PANEL: 12-Month Rhythm & Cadence -->
+  <rect x="28" y="28" width="904" height="206" rx="14" fill="#14161B" stroke="#252830" stroke-width="1"/>
+  <rect x="52" y="28.5" width="54" height="2" rx="1" fill="#E0B074"/>
+  <text x="52" y="57" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.5" fill="#F5F4F0">01 / ANNUAL RHYTHM &amp; VELOCITY</text>
+  <text x="52" y="74" font-family="'Iowan Old Style', Georgia, Cambria, 'Times New Roman', Times, serif" font-size="12" font-style="italic" fill="#7E7E7A">Trailing 12-month commit cadence across public &amp; private repositories</text>
+
+  <rect x="656" y="44" width="112" height="22" rx="6" fill="#1A1C22" stroke="#1D2028" stroke-width="1"/>
+  <text x="712" y="58.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#A3A29E">AVG ~5.3 / DAY</text>
+
+  <rect x="778" y="44" width="130" height="22" rx="6" fill="#1A1C22" stroke="#1D2028" stroke-width="1"/>
+  <text x="843" y="58.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#E0B074">PEAK: JUL (343)</text>
+
+  
+      <line x1="72" y1="196.0" x2="906" y2="196.0" stroke="#1E2129" stroke-width="1" />
+      <text x="62" y="199.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#7E7E7A">0</text>
+      <line x1="72" y1="145.0" x2="906" y2="145.0" stroke="#1E2129" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="62" y="148.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#7E7E7A">175</text>
+      <line x1="72" y1="94.0" x2="906" y2="94.0" stroke="#1E2129" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="62" y="97.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#7E7E7A">350</text>
+  <rect x="62.0" y="142.1" width="20" height="53.9" rx="4" fill="#363A45" fill-opacity="0.14"/><rect x="137.8" y="148.5" width="20" height="47.5" rx="4" fill="#363A45" fill-opacity="0.14"/><rect x="213.6" y="131.0" width="20" height="65.0" rx="4" fill="#363A45" fill-opacity="0.14"/><rect x="289.5" y="140.6" width="20" height="55.4" rx="4" fill="#363A45" fill-opacity="0.14"/><rect x="365.3" y="147.6" width="20" height="48.4" rx="4" fill="#363A45" fill-opacity="0.14"/><rect x="441.1" y="140.6" width="20" height="55.4" rx="4" fill="#363A45" fill-opacity="0.14"/><rect x="516.9" y="96.0" width="20" height="100.0" rx="4" fill="#E0B074" fill-opacity="0.22"/><rect x="592.7" y="186.1" width="20" height="9.9" rx="4" fill="#363A45" fill-opacity="0.14"/><rect x="668.5" y="188.1" width="20" height="7.9" rx="4" fill="#363A45" fill-opacity="0.14"/><rect x="744.4" y="184.9" width="20" height="11.1" rx="4" fill="#363A45" fill-opacity="0.14"/><rect x="820.2" y="156.4" width="20" height="39.6" rx="4" fill="#363A45" fill-opacity="0.14"/><rect x="896.0" y="167.1" width="20" height="28.9" rx="4" fill="#363A45" fill-opacity="0.14"/>
+  <path d="M 72.0 142.1 C 97.3 144.2, 122.5 148.5, 147.8 148.5 C 173.1 148.5, 198.4 131.0, 223.6 131.0 C 248.9 131.0, 274.2 137.9, 299.5 140.6 C 324.7 143.3, 350.0 147.6, 375.3 147.6 C 400.5 147.6, 425.8 144.7, 451.1 140.6 C 476.4 136.6, 501.6 96.0, 526.9 96.0 C 552.2 96.0, 577.5 184.8, 602.7 186.1 C 628.0 187.4, 653.3 188.1, 678.5 188.1 C 703.8 188.1, 729.1 186.8, 754.4 184.9 C 779.6 183.0, 804.9 156.4, 830.2 156.4 C 855.5 156.4, 880.7 163.6, 906.0 167.1 L 906.0 196.0 L 72.0 196.0 Z" fill="url(#st-area-dark)"/>
+  <path d="M 72.0 142.1 C 97.3 144.2, 122.5 148.5, 147.8 148.5 C 173.1 148.5, 198.4 131.0, 223.6 131.0 C 248.9 131.0, 274.2 137.9, 299.5 140.6 C 324.7 143.3, 350.0 147.6, 375.3 147.6 C 400.5 147.6, 425.8 144.7, 451.1 140.6 C 476.4 136.6, 501.6 96.0, 526.9 96.0 C 552.2 96.0, 577.5 184.8, 602.7 186.1 C 628.0 187.4, 653.3 188.1, 678.5 188.1 C 703.8 188.1, 729.1 186.8, 754.4 184.9 C 779.6 183.0, 804.9 156.4, 830.2 156.4 C 855.5 156.4, 880.7 163.6, 906.0 167.1" stroke="url(#st-line-dark)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <circle cx="526.9" cy="96.0" r="4.2" fill="#14161B" stroke="#E0B074" stroke-width="2.2"/>
+  <circle cx="906.0" cy="167.1" r="4.8" fill="#6EE7B7" fill-opacity="0.35" class="st-live-ring"/>
+  <circle cx="906.0" cy="167.1" r="3.6" fill="#6EE7B7"/>
+  <text x="72.0" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="400" fill="#7E7E7A">Jan</text><text x="147.8" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="400" fill="#7E7E7A">Feb</text><text x="223.6" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="400" fill="#7E7E7A">Mar</text><text x="299.5" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="400" fill="#7E7E7A">Apr</text><text x="375.3" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="400" fill="#7E7E7A">May</text><text x="451.1" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="400" fill="#7E7E7A">Jun</text><text x="526.9" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#E0B074">Jul</text><text x="602.7" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="400" fill="#7E7E7A">Aug</text><text x="678.5" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="400" fill="#7E7E7A">Sep</text><text x="754.4" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="400" fill="#7E7E7A">Oct</text><text x="830.2" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="400" fill="#7E7E7A">Nov</text><text x="906.0" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="400" fill="#7E7E7A">Dec</text>
+
+  <!-- BOTTOM-LEFT BENTO PANEL: Language Craft -->
+  <rect x="28" y="250" width="462" height="198" rx="14" fill="#14161B" stroke="#252830" stroke-width="1"/>
+  <rect x="52" y="250.5" width="48" height="2" rx="1" fill="#E06D53"/>
+  <text x="52" y="278" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#F5F4F0">02 / LANGUAGE FOOTPRINT</text>
+  <text x="466" y="278" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.2" fill="#7E7E7A">PUBLIC + PRIVATE</text>
+
+  <g transform="translate(52, 294)">
+    <rect x="0" y="0" width="136.5" height="7" rx="3" fill="#3EB5A3"/><rect x="139" y="0" width="106.5" height="7" rx="3" fill="#5DB075"/><rect x="248" y="0" width="74.5" height="7" rx="3" fill="#648DC4"/><rect x="325" y="0" width="55.5" height="7" rx="3" fill="#E0B074"/><rect x="383" y="0" width="28.5" height="7" rx="3" fill="#7AA2D4"/>
+  </g>
+  
+      <g transform="translate(52, 330)">
+        <circle cx="4" cy="0" r="3.8" fill="#3EB5A3"/>
+        <text x="17" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F5F4F0">Dart</text>
+        <rect x="132" y="-3" width="150" height="5.5" rx="2.75" fill="#20232B"/>
+        <rect x="132" y="-3" width="150" height="5.5" rx="2.75" fill="#3EB5A3"/>
+        <text x="348" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.2" font-weight="700" fill="#F5F4F0">33.5%</text>
+        <text x="414" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7E7E7A">266</text>
+      </g>
+      <g transform="translate(52, 356)">
+        <circle cx="4" cy="0" r="3.8" fill="#5DB075"/>
+        <text x="17" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F5F4F0">C#</text>
+        <rect x="132" y="-3" width="150" height="5.5" rx="2.75" fill="#20232B"/>
+        <rect x="132" y="-3" width="118" height="5.5" rx="2.75" fill="#5DB075"/>
+        <text x="348" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.2" font-weight="700" fill="#F5F4F0">26.4%</text>
+        <text x="414" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7E7E7A">210</text>
+      </g>
+      <g transform="translate(52, 382)">
+        <circle cx="4" cy="0" r="3.8" fill="#648DC4"/>
+        <text x="17" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F5F4F0">Python</text>
+        <rect x="132" y="-3" width="150" height="5.5" rx="2.75" fill="#20232B"/>
+        <rect x="132" y="-3" width="83" height="5.5" rx="2.75" fill="#648DC4"/>
+        <text x="348" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.2" font-weight="700" fill="#F5F4F0">18.5%</text>
+        <text x="414" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7E7E7A">147</text>
+      </g>
+      <g transform="translate(52, 408)">
+        <circle cx="4" cy="0" r="3.8" fill="#E0B074"/>
+        <text x="17" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F5F4F0">JavaScript</text>
+        <rect x="132" y="-3" width="150" height="5.5" rx="2.75" fill="#20232B"/>
+        <rect x="132" y="-3" width="63" height="5.5" rx="2.75" fill="#E0B074"/>
+        <text x="348" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.2" font-weight="700" fill="#F5F4F0">14.1%</text>
+        <text x="414" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7E7E7A">112</text>
+      </g>
+      <g transform="translate(52, 434)">
+        <circle cx="4" cy="0" r="3.8" fill="#7AA2D4"/>
+        <text x="17" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F5F4F0">TypeScript</text>
+        <rect x="132" y="-3" width="150" height="5.5" rx="2.75" fill="#20232B"/>
+        <rect x="132" y="-3" width="33" height="5.5" rx="2.75" fill="#7AA2D4"/>
+        <text x="348" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.2" font-weight="700" fill="#F5F4F0">7.4%</text>
+        <text x="414" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7E7E7A">59</text>
+      </g>
+
+  <!-- BOTTOM-RIGHT BENTO PANEL: Live Activity Feed -->
+  <rect x="506" y="250" width="426" height="198" rx="14" fill="#14161B" stroke="#252830" stroke-width="1"/>
+  <rect x="524" y="250.5" width="48" height="2" rx="1" fill="#6EE7B7"/>
+  <text x="524" y="278" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#F5F4F0">03 / LIVE ACTIVITY LOG</text>
+  <text x="910" y="278" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.2" fill="#7E7E7A">SYNCED 2026-12-20</text>
+
+  <!-- Architectural Timeline Rail -->
+  <line x1="530" y1="318" x2="530" y2="412" stroke="#252830" stroke-width="1.2" stroke-dasharray="2 3"/>
+  
+      <g transform="translate(524, 310)">
+        <circle cx="6" cy="8" r="4.5" fill="#14161B" stroke="#E0B074" stroke-width="2"/>
+        <text x="24" y="9" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#F5F4F0">MingoUwU</text>
+        <rect x="306" y="-4" width="80" height="20" rx="6" fill="#1A1C22" stroke="#1D2028" stroke-width="1"/>
+        <text x="346" y="9.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="600" fill="#E0B074">Active</text>
+        <text x="24" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#A3A29E">Obsidian &amp; Gold editorial profile UI</text>
+      </g>
+      <g transform="translate(524, 356)">
+        <circle cx="6" cy="8" r="4.5" fill="#14161B" stroke="#3EB5A3" stroke-width="2"/>
+        <text x="24" y="9" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#F5F4F0">dart-lab</text>
+        <rect x="306" y="-4" width="80" height="20" rx="6" fill="#1A1C22" stroke="#1D2028" stroke-width="1"/>
+        <text x="346" y="9.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="600" fill="#E0B074">266 commits</text>
+        <text x="24" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#A3A29E">Flutter cross-platform architecture</text>
+      </g>
+      <g transform="translate(524, 402)">
+        <circle cx="6" cy="8" r="4.5" fill="#14161B" stroke="#5DB075" stroke-width="2"/>
+        <text x="24" y="9" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#F5F4F0">csharp-lab</text>
+        <rect x="306" y="-4" width="80" height="20" rx="6" fill="#1A1C22" stroke="#1D2028" stroke-width="1"/>
+        <text x="346" y="9.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="600" fill="#E0B074">210 commits</text>
+        <text x="24" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#A3A29E">.NET clean services &amp; data layer</text>
+      </g>
+</svg>
