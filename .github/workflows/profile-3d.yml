@@ -49,6 +49,6 @@ jobs:
             echo "No 3D contribution changes to commit."
             exit 0
           fi
-          git pull --rebase origin main
           git commit -m "chore(3d-contrib): update 3D contribution graphs [skip ci]"
+          git pull --rebase origin main
           git push

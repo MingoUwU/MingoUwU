@@ -1,158 +1,166 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="412" viewBox="0 0 960 412" fill="none" role="img" aria-label="Engineering Telemetry Dashboard">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="468" viewBox="0 0 960 468" fill="none" role="img" aria-label="Live Engineering Intelligence Dashboard">
   <defs>
-    <linearGradient id="tel-bg-light" x1="0" y1="0" x2="960" y2="412" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FAFCFF"/>
-      <stop offset="100%" stop-color="#F4F7FB"/>
+    <linearGradient id="t2-bg-light" x1="0" y1="0" x2="960" y2="468" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
     </linearGradient>
-    <linearGradient id="tel-area-light" x1="0" y1="204" x2="0" y2="328" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0369A1" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#0369A1" stop-opacity="0.01"/>
+    <linearGradient id="t2-area-light" x1="0" y1="104" x2="0" y2="214" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.01"/>
     </linearGradient>
-    <clipPath id="tel-bar-clip-light">
-      <rect x="0" y="0" width="330" height="9" rx="4.5"/>
-    </clipPath>
+    <linearGradient id="t2-gauge-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="t2-line-light" x1="368" y1="0" x2="906" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="50%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
   </defs>
 
   <style>
-    @keyframes dotPulse {
+    @keyframes pulsePt {
       0% { transform: scale(1); opacity: 0.75; }
-      75% { transform: scale(2.3); opacity: 0; }
-      100% { transform: scale(2.3); opacity: 0; }
+      75% { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
     }
-    .live-pt-ring {
+    .live-dot-ring {
       transform-box: fill-box;
       transform-origin: center;
-      animation: dotPulse 2.8s ease-out infinite;
+      animation: pulsePt 2.8s ease-out infinite;
     }
     @media (prefers-reduced-motion: reduce) {
-      .live-pt-ring { animation: none; }
+      .live-dot-ring { animation: none; }
     }
   </style>
 
-  <!-- Outer Canvas -->
-  <rect x="1" y="1" width="958" height="410" rx="16" fill="url(#tel-bg-light)" stroke="#D0D7DE" stroke-width="1"/>
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="958" height="466" rx="18" fill="url(#t2-bg-light)" stroke="#D5DEE8" stroke-width="1"/>
 
   <!-- Section Header -->
-  <rect x="32" y="25" width="7" height="7" rx="1.5" fill="#0369A1"/>
-  <text x="47" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#0F172A">01 / ENGINEERING TELEMETRY</text>
-  <text x="928" y="33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="0.8" fill="#64748B">TRAILING 12 MONTHS  ·  PUBLIC &amp; PRIVATE ACTIVITY</text>
+  <rect x="32" y="23" width="8" height="8" rx="2" fill="#0284C7"/>
+  <text x="48" y="31" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#0F172A">01 / ENGINEERING TELEMETRY &amp; VELOCITY</text>
+  <text x="928" y="31" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.8" fill="#64748B">GITHUB GRAPHQL v4  ·  PUBLIC &amp; PRIVATE REPOSITORIES</text>
 
-  <!-- KPI Row -->
-  
-      <g transform="translate(32, 54)">
-        <rect width="212" height="84" rx="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
-        <rect x="16" y="0.5" width="32" height="2.5" rx="1.25" fill="#0369A1"/>
-        <text x="16" y="24" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#64748B">CONTRIBUTIONS (12M)</text>
-        <text x="16" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.6" fill="#0F172A">1,923</text>
-        <text x="16" y="73" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" fill="#475569">~5.3 / day · peak 199</text>
-      </g>
-      <g transform="translate(260, 54)">
-        <rect width="212" height="84" rx="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
-        <rect x="16" y="0.5" width="32" height="2.5" rx="1.25" fill="#059669"/>
-        <text x="16" y="24" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#64748B">TOTAL COMMITS</text>
-        <text x="16" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.6" fill="#0F172A">2,159</text>
-        <text x="16" y="73" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" fill="#475569">11 PRs · 19 repositories</text>
-      </g>
-      <g transform="translate(488, 54)">
-        <rect width="212" height="84" rx="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
-        <rect x="16" y="0.5" width="32" height="2.5" rx="1.25" fill="#4F46E5"/>
-        <text x="16" y="24" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#64748B">ACTIVE CADENCE</text>
-        <text x="16" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.6" fill="#0F172A">284d</text>
-        <text x="16" y="73" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" fill="#475569">78% of calendar year</text>
-      </g>
-      <g transform="translate(716, 54)">
-        <rect width="212" height="84" rx="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
-        <rect x="16" y="0.5" width="32" height="2.5" rx="1.25" fill="#D97706"/>
-        <text x="16" y="24" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#64748B">LONGEST STREAK</text>
-        <text x="16" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.6" fill="#0F172A">38d</text>
-        <text x="16" y="73" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" fill="#475569">current streak · 2d</text>
-      </g>
+  <!-- TOP-LEFT CARD: Consistency Gauge + Key Metrics -->
+  <rect x="32" y="50" width="280" height="196" rx="14" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+  <rect x="50" y="50.5" width="48" height="2" rx="1" fill="#059669"/>
+  <text x="50" y="75" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="#475569">CONSISTENCY INDEX</text>
 
-  <!-- Left Panel: Contribution Velocity -->
-  <rect x="32" y="152" width="510" height="214" rx="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
-  <text x="52" y="178" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1" fill="#475569">CONTRIBUTION VELOCITY</text>
-  <rect x="406" y="164" width="116" height="20" rx="5" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="464" y="177.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#0369A1">PEAK: APR (190)</text>
-
-  
-      <line x1="68" y1="328.0" x2="516" y2="328.0" stroke="#E2E8F0" stroke-width="1" />
-      <text x="60" y="331.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B">0</text>
-      <line x1="68" y1="266.0" x2="516" y2="266.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 4"/>
-      <text x="60" y="269.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B">100</text>
-      <line x1="68" y1="204.0" x2="516" y2="204.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 4"/>
-      <text x="60" y="207.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B">200</text>
-  <path d="M 68.0 227.6 C 81.6 225.3, 95.2 220.7, 108.7 220.7 C 122.3 220.7, 135.9 235.0, 149.5 235.0 C 163.0 235.0, 176.6 210.2, 190.2 210.2 C 203.8 210.2, 217.3 218.3, 230.9 223.8 C 244.5 229.4, 258.1 245.5, 271.6 245.5 C 285.2 245.5, 298.8 238.9, 312.4 234.4 C 325.9 229.9, 339.5 217.0, 353.1 217.0 C 366.7 217.0, 380.2 242.4, 393.8 242.4 C 407.4 242.4, 421.0 231.3, 434.5 231.3 C 448.1 231.3, 461.7 261.7, 475.3 261.7 C 488.8 261.7, 502.4 232.3, 516.0 217.6 L 516.0 328.0 L 68.0 328.0 Z" fill="url(#tel-area-light)"/>
-  <path d="M 68.0 227.6 C 81.6 225.3, 95.2 220.7, 108.7 220.7 C 122.3 220.7, 135.9 235.0, 149.5 235.0 C 163.0 235.0, 176.6 210.2, 190.2 210.2 C 203.8 210.2, 217.3 218.3, 230.9 223.8 C 244.5 229.4, 258.1 245.5, 271.6 245.5 C 285.2 245.5, 298.8 238.9, 312.4 234.4 C 325.9 229.9, 339.5 217.0, 353.1 217.0 C 366.7 217.0, 380.2 242.4, 393.8 242.4 C 407.4 242.4, 421.0 231.3, 434.5 231.3 C 448.1 231.3, 461.7 261.7, 475.3 261.7 C 488.8 261.7, 502.4 232.3, 516.0 217.6" stroke="#0369A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-
-  <!-- Peak & Latest Markers -->
-  <circle cx="190.2" cy="210.2" r="3.5" fill="#FFFFFF" stroke="#0369A1" stroke-width="2"/>
-  <circle cx="516.0" cy="217.6" r="4.5" fill="#059669" fill-opacity="0.35" class="live-pt-ring"/>
-  <circle cx="516.0" cy="217.6" r="3.5" fill="#059669"/>
-
-  <text x="68.0" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B" font-weight="400">Jan</text><text x="108.7" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B" font-weight="400">Feb</text><text x="149.5" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B" font-weight="400">Mar</text><text x="190.2" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#0369A1" font-weight="700">Apr</text><text x="230.9" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B" font-weight="400">May</text><text x="271.6" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B" font-weight="400">Jun</text><text x="312.4" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B" font-weight="400">Jul</text><text x="353.1" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B" font-weight="400">Aug</text><text x="393.8" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B" font-weight="400">Sep</text><text x="434.5" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B" font-weight="400">Oct</text><text x="475.3" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B" font-weight="400">Nov</text><text x="516.0" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B" font-weight="400">Dec</text>
-
-  <!-- Right Panel: Language Telemetry -->
-  <rect x="558" y="152" width="370" height="214" rx="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
-  <text x="578" y="178" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1" fill="#475569">LANGUAGE DISTRIBUTION</text>
-  <text x="908" y="178" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#64748B">COMMITS · WEIGHTED</text>
-
-  <g transform="translate(578, 193)" clip-path="url(#tel-bar-clip-light)">
-    <rect x="0" y="0" width="330" height="9" fill="#E2E8F0"/>
-    <rect x="0" y="0" width="108.5" height="9" fill="#00B4AB"/><rect x="110" y="0" width="85.5" height="9" fill="#178600"/><rect x="197" y="0" width="59.5" height="9" fill="#3572A5"/><rect x="258" y="0" width="44.5" height="9" fill="#F1E05A"/><rect x="304" y="0" width="23.5" height="9" fill="#3178C6"/><rect x="329" y="0" width="2.5" height="9" fill="#6E7681"/>
+  <!-- Radial Consistency Ring -->
+  <g transform="translate(106, 150)">
+    <circle cx="0" cy="0" r="44" stroke="#E2E8F0" stroke-width="9" fill="none"/>
+    <circle cx="0" cy="0" r="44" stroke="url(#t2-gauge-light)" stroke-width="9" stroke-linecap="round" stroke-dasharray="215.1 276.5" transform="rotate(-90)" fill="none"/>
+    <text x="0" y="4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#0F172A">78%</text>
+    <text x="0" y="19" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="600" letter-spacing="0.6" fill="#64748B">ACTIVE YEAR</text>
   </g>
 
+  <!-- Right Mini Stats inside Consistency Card -->
+  <g transform="translate(174, 100)">
+    <text x="0" y="12" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.6" fill="#64748B">DAILY AVERAGE</text>
+    <text x="0" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">~5.3 / day</text>
+
+    <line x1="0" y1="40" x2="116" y2="40" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="0" y="56" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.6" fill="#64748B">PEAK SINGLE DAY</text>
+    <text x="0" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0284C7">199 commits</text>
+
+    <line x1="0" y1="84" x2="116" y2="84" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="0" y="100" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.6" fill="#64748B">PULL REQUESTS</text>
+    <text x="0" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#059669">11 shipped</text>
+  </g>
+
+  <!-- TOP-RIGHT CARD: 12-Month Dual-Layer Velocity Spline -->
+  <rect x="328" y="50" width="600" height="196" rx="14" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+  <rect x="348" y="50.5" width="54" height="2" rx="1" fill="#0284C7"/>
+  <text x="348" y="75" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="#475569">12-MONTH CONTRIBUTION VELOCITY</text>
+  <rect x="782" y="61" width="128" height="21" rx="6" fill="#EFF4FA" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="846" y="75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" fill="#0284C7">PEAK: APR (190)</text>
+
   
-      <g transform="translate(578, 224)">
-        <circle cx="5" cy="0" r="4" fill="#00B4AB"/>
-        <text x="17" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#0F172A">Dart</text>
-        <rect x="122" y="-3" width="104" height="5.5" rx="2.75" fill="#E2E8F0"/>
-        <rect x="122" y="-3" width="104" height="5.5" rx="2.75" fill="#00B4AB"/>
-        <text x="278" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#0F172A">33.2%</text>
-        <text x="330" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">264</text>
+      <line x1="368" y1="214.0" x2="906" y2="214.0" stroke="#E2E8F0" stroke-width="1" />
+      <text x="360" y="217.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#64748B">0</text>
+      <line x1="368" y1="159.0" x2="906" y2="159.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="360" y="162.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#64748B">100</text>
+      <line x1="368" y1="104.0" x2="906" y2="104.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="360" y="107.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#64748B">200</text>
+  <rect x="361.0" y="124.9" width="14" height="89.1" rx="3" fill="#B6C6D9" fill-opacity="0.14"/><rect x="409.9" y="118.8" width="14" height="95.2" rx="3" fill="#B6C6D9" fill-opacity="0.14"/><rect x="458.8" y="131.5" width="14" height="82.5" rx="3" fill="#B6C6D9" fill-opacity="0.14"/><rect x="507.7" y="109.5" width="14" height="104.5" rx="3" fill="#0284C7" fill-opacity="0.22"/><rect x="556.6" y="121.6" width="14" height="92.4" rx="3" fill="#B6C6D9" fill-opacity="0.14"/><rect x="605.5" y="140.8" width="14" height="73.2" rx="3" fill="#B6C6D9" fill-opacity="0.14"/><rect x="654.5" y="130.9" width="14" height="83.1" rx="3" fill="#B6C6D9" fill-opacity="0.14"/><rect x="703.4" y="115.5" width="14" height="98.5" rx="3" fill="#B6C6D9" fill-opacity="0.14"/><rect x="752.3" y="138.1" width="14" height="75.9" rx="3" fill="#B6C6D9" fill-opacity="0.14"/><rect x="801.2" y="128.2" width="14" height="85.8" rx="3" fill="#B6C6D9" fill-opacity="0.14"/><rect x="850.1" y="155.2" width="14" height="58.8" rx="3" fill="#B6C6D9" fill-opacity="0.14"/><rect x="899.0" y="116.1" width="14" height="97.9" rx="3" fill="#B6C6D9" fill-opacity="0.14"/>
+  <path d="M 368.0 124.9 C 384.3 122.9, 400.6 118.8, 416.9 118.8 C 433.2 118.8, 449.5 131.5, 465.8 131.5 C 482.1 131.5, 498.4 109.5, 514.7 109.5 C 531.0 109.5, 547.3 116.6, 563.6 121.6 C 579.9 126.6, 596.2 140.8, 612.5 140.8 C 628.8 140.8, 645.2 135.0, 661.5 130.9 C 677.8 126.9, 694.1 115.5, 710.4 115.5 C 726.7 115.5, 743.0 138.1, 759.3 138.1 C 775.6 138.1, 791.9 128.2, 808.2 128.2 C 824.5 128.2, 840.8 155.2, 857.1 155.2 C 873.4 155.2, 889.7 129.1, 906.0 116.1 L 906.0 214.0 L 368.0 214.0 Z" fill="url(#t2-area-light)"/>
+  <path d="M 368.0 124.9 C 384.3 122.9, 400.6 118.8, 416.9 118.8 C 433.2 118.8, 449.5 131.5, 465.8 131.5 C 482.1 131.5, 498.4 109.5, 514.7 109.5 C 531.0 109.5, 547.3 116.6, 563.6 121.6 C 579.9 126.6, 596.2 140.8, 612.5 140.8 C 628.8 140.8, 645.2 135.0, 661.5 130.9 C 677.8 126.9, 694.1 115.5, 710.4 115.5 C 726.7 115.5, 743.0 138.1, 759.3 138.1 C 775.6 138.1, 791.9 128.2, 808.2 128.2 C 824.5 128.2, 840.8 155.2, 857.1 155.2 C 873.4 155.2, 889.7 129.1, 906.0 116.1" stroke="url(#t2-line-light)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <circle cx="514.7" cy="109.5" r="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
+  <circle cx="906.0" cy="116.1" r="4.8" fill="#059669" fill-opacity="0.35" class="live-dot-ring"/>
+  <circle cx="906.0" cy="116.1" r="3.6" fill="#059669"/>
+  <text x="368.0" y="232" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="400" fill="#64748B">Jan</text><text x="416.9" y="232" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="400" fill="#64748B">Feb</text><text x="465.8" y="232" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="400" fill="#64748B">Mar</text><text x="514.7" y="232" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" fill="#0284C7">Apr</text><text x="563.6" y="232" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="400" fill="#64748B">May</text><text x="612.5" y="232" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="400" fill="#64748B">Jun</text><text x="661.5" y="232" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="400" fill="#64748B">Jul</text><text x="710.4" y="232" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="400" fill="#64748B">Aug</text><text x="759.3" y="232" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="400" fill="#64748B">Sep</text><text x="808.2" y="232" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="400" fill="#64748B">Oct</text><text x="857.1" y="232" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="400" fill="#64748B">Nov</text><text x="906.0" y="232" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="400" fill="#64748B">Dec</text>
+
+  <!-- BOTTOM-LEFT CARD: Polyglot Donut Chart & Weighted Breakdown -->
+  <rect x="32" y="262" width="484" height="184" rx="14" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+  <rect x="50" y="262.5" width="48" height="2" rx="1" fill="#4F46E5"/>
+  <text x="50" y="286" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="#475569">POLYGLOT FOOTPRINT</text>
+  <text x="496" y="286" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#64748B">COMMITS · PUBLIC + PRIVATE</text>
+
+  <!-- Donut Ring -->
+  <circle cx="114" cy="354" r="56" stroke="#E2E8F0" stroke-width="13" fill="none"/>
+  <path d="M 115.40 298.02 A 56 56 0 0 1 163.32 380.52" stroke="#00C4B8" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M 161.94 382.95 A 56 56 0 0 1 83.48 400.95" stroke="#22C55E" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M 81.17 399.37 A 56 56 0 0 1 58.72 345.02" stroke="#3B82F6" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M 59.24 342.27 A 56 56 0 0 1 85.24 305.95" stroke="#EAB308" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M 87.68 304.57 A 56 56 0 0 1 109.94 298.15" stroke="#38BDF8" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M 111.67 298.05 A 56 56 0 0 1 113.67 298.00" stroke="#64748B" stroke-width="13" stroke-linecap="round" fill="none"/>
+  <text x="114" y="352" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="800" fill="#0F172A">6</text>
+  <text x="114" y="367" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.2" font-weight="600" letter-spacing="0.6" fill="#64748B">LANGUAGES</text>
+
+  
+      <g transform="translate(204, 302)">
+        <circle cx="4" cy="0" r="3.8" fill="#00C4B8"/>
+        <text x="16" y="3.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#0F172A">Dart</text>
+        <text x="234" y="3.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#0F172A">33.2%</text>
+        <text x="284" y="3.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" fill="#64748B">264</text>
       </g>
-      <g transform="translate(578, 247)">
-        <circle cx="5" cy="0" r="4" fill="#178600"/>
-        <text x="17" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#0F172A">C#</text>
-        <rect x="122" y="-3" width="104" height="5.5" rx="2.75" fill="#E2E8F0"/>
-        <rect x="122" y="-3" width="82" height="5.5" rx="2.75" fill="#178600"/>
-        <text x="278" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#0F172A">26.3%</text>
-        <text x="330" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">209</text>
+      <g transform="translate(204, 323)">
+        <circle cx="4" cy="0" r="3.8" fill="#22C55E"/>
+        <text x="16" y="3.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#0F172A">C#</text>
+        <text x="234" y="3.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#0F172A">26.3%</text>
+        <text x="284" y="3.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" fill="#64748B">209</text>
       </g>
-      <g transform="translate(578, 270)">
-        <circle cx="5" cy="0" r="4" fill="#3572A5"/>
-        <text x="17" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#0F172A">Python</text>
-        <rect x="122" y="-3" width="104" height="5.5" rx="2.75" fill="#E2E8F0"/>
-        <rect x="122" y="-3" width="58" height="5.5" rx="2.75" fill="#3572A5"/>
-        <text x="278" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#0F172A">18.4%</text>
-        <text x="330" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">146</text>
+      <g transform="translate(204, 344)">
+        <circle cx="4" cy="0" r="3.8" fill="#3B82F6"/>
+        <text x="16" y="3.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#0F172A">Python</text>
+        <text x="234" y="3.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#0F172A">18.4%</text>
+        <text x="284" y="3.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" fill="#64748B">146</text>
       </g>
-      <g transform="translate(578, 293)">
-        <circle cx="5" cy="0" r="4" fill="#F1E05A"/>
-        <text x="17" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#0F172A">JavaScript</text>
-        <rect x="122" y="-3" width="104" height="5.5" rx="2.75" fill="#E2E8F0"/>
-        <rect x="122" y="-3" width="43" height="5.5" rx="2.75" fill="#F1E05A"/>
-        <text x="278" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#0F172A">13.9%</text>
-        <text x="330" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">110</text>
+      <g transform="translate(204, 365)">
+        <circle cx="4" cy="0" r="3.8" fill="#EAB308"/>
+        <text x="16" y="3.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#0F172A">JavaScript</text>
+        <text x="234" y="3.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#0F172A">13.9%</text>
+        <text x="284" y="3.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" fill="#64748B">110</text>
       </g>
-      <g transform="translate(578, 316)">
-        <circle cx="5" cy="0" r="4" fill="#3178C6"/>
-        <text x="17" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#0F172A">TypeScript</text>
-        <rect x="122" y="-3" width="104" height="5.5" rx="2.75" fill="#E2E8F0"/>
-        <rect x="122" y="-3" width="23" height="5.5" rx="2.75" fill="#3178C6"/>
-        <text x="278" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#0F172A">7.4%</text>
-        <text x="330" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">59</text>
+      <g transform="translate(204, 386)">
+        <circle cx="4" cy="0" r="3.8" fill="#38BDF8"/>
+        <text x="16" y="3.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#0F172A">TypeScript</text>
+        <text x="234" y="3.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#0F172A">7.4%</text>
+        <text x="284" y="3.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" fill="#64748B">59</text>
       </g>
-      <g transform="translate(578, 339)">
-        <circle cx="5" cy="0" r="4" fill="#6E7681"/>
-        <text x="17" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#0F172A">Other</text>
-        <rect x="122" y="-3" width="104" height="5.5" rx="2.75" fill="#E2E8F0"/>
-        <rect x="122" y="-3" width="6" height="5.5" rx="2.75" fill="#6E7681"/>
-        <text x="278" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#0F172A">0.8%</text>
-        <text x="330" y="4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">6</text>
+      <g transform="translate(204, 407)">
+        <circle cx="4" cy="0" r="3.8" fill="#64748B"/>
+        <text x="16" y="3.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#0F172A">Other</text>
+        <text x="234" y="3.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#0F172A">0.8%</text>
+        <text x="284" y="3.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" fill="#64748B">6</text>
       </g>
 
-  <!-- Footer Micro-Bar -->
-  <line x1="32" y1="380" x2="928" y2="380" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="32" y="397" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" letter-spacing="0.5" fill="#64748B">PIPELINE: GITHUB GRAPHQL v4 + PRIVATE LAB AGGREGATOR</text>
-  <text x="928" y="397" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" letter-spacing="0.5" fill="#64748B">SELF-HOSTED SVG · ZERO 3RD-PARTY WIDGET DEPENDENCIES</text>
+  <!-- BOTTOM-RIGHT CARD: 5-Axis Engineering Radar -->
+  <rect x="532" y="262" width="396" height="184" rx="14" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+  <rect x="552" y="262.5" width="48" height="2" rx="1" fill="#7C3AED"/>
+  <text x="552" y="286" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="#475569">ENGINEERING RADAR</text>
+  <text x="908" y="286" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#64748B">5-DOMAIN VECTOR</text>
+
+  <polygon points="730.0,348.8 746.3,360.7 740.1,379.9 719.9,379.9 713.7,360.7" fill="none" stroke="#E2E8F0" stroke-width="1"/><polygon points="730.0,331.7 762.6,355.4 750.2,393.8 709.8,393.8 697.4,355.4" fill="none" stroke="#E2E8F0" stroke-width="1"/><polygon points="730.0,314.0 779.5,349.9 760.6,408.1 699.4,408.1 680.5,349.9" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+  
+      <line x1="730" y1="366" x2="730.0" y2="314.0" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="730.0" y="292.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="700" letter-spacing="0.6" fill="#475569">MOBILE</text>
+      <line x1="730" y1="366" x2="779.5" y2="349.9" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="798.5" y="345.8" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="700" letter-spacing="0.6" fill="#475569">BACKEND</text>
+      <line x1="730" y1="366" x2="760.6" y2="408.1" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="772.3" y="428.2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="700" letter-spacing="0.6" fill="#475569">APPLIED AI</text>
+      <line x1="730" y1="366" x2="699.4" y2="408.1" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="687.7" y="428.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="700" letter-spacing="0.6" fill="#475569">WEB / TS</text>
+      <line x1="730" y1="366" x2="680.5" y2="349.9" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="661.5" y="345.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="700" letter-spacing="0.6" fill="#475569">CLOUD / CI</text>
+  <polygon points="730.0,316.1 774.8,351.4 755.1,400.6 703.7,402.1 691.4,353.5" fill="rgba(2, 132, 199, 0.16)" stroke="#0284C7" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="730.0" cy="316.1" r="3.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/><circle cx="774.8" cy="351.4" r="3.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/><circle cx="755.1" cy="400.6" r="3.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/><circle cx="703.7" cy="402.1" r="3.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/><circle cx="691.4" cy="353.5" r="3.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
 </svg>

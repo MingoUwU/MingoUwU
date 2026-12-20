@@ -47,6 +47,6 @@ jobs:
             echo "No telemetry changes to commit."
             exit 0
           fi
-          git pull --rebase origin main
           git commit -m "chore(telemetry): refresh adaptive profile SVGs [skip ci]"
+          git pull --rebase origin main
           git push

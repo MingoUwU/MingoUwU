@@ -63,32 +63,32 @@
     {
       "name": "Dart",
       "count": 264,
-      "color": "#00B4AB"
+      "color": "#00C4B8"
     },
     {
       "name": "C#",
       "count": 209,
-      "color": "#178600"
+      "color": "#22C55E"
     },
     {
       "name": "Python",
       "count": 146,
-      "color": "#3572A5"
+      "color": "#3B82F6"
     },
     {
       "name": "JavaScript",
       "count": 110,
-      "color": "#F1E05A"
+      "color": "#EAB308"
     },
     {
       "name": "TypeScript",
       "count": 59,
-      "color": "#3178C6"
+      "color": "#38BDF8"
     },
     {
       "name": "Other",
       "count": 6,
-      "color": "#6E7681"
+      "color": "#64748B"
     }
   ],
   "featuredTracks": [
