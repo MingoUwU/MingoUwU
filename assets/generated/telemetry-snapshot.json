@@ -1,7 +1,7 @@
 {
   "syncedDate": "2026-12-20",
-  "source": "github-graphql-live",
-  "annualContributions": 1890,
+  "source": "local-verified-snapshot",
+  "annualContributions": 1929,
   "totalCommits": 2159,
   "totalRepositories": 19,
   "pullRequests": 12,
@@ -56,54 +56,59 @@
     },
     {
       "label": "Dec",
-      "value": 105
+      "value": 99
     }
   ],
   "languages": [
     {
       "name": "Dart",
-      "count": 267,
+      "count": 266,
       "color": "#3EB5A3"
     },
     {
       "name": "C#",
-      "count": 211,
+      "count": 210,
       "color": "#5DB075"
     },
     {
       "name": "Python",
-      "count": 148,
+      "count": 147,
       "color": "#648DC4"
     },
     {
       "name": "JavaScript",
-      "count": 115,
+      "count": 112,
       "color": "#E0B074"
     },
     {
       "name": "TypeScript",
       "count": 59,
       "color": "#7AA2D4"
+    },
+    {
+      "name": "Other",
+      "count": 6,
+      "color": "#7A7A82"
     }
   ],
   "recentActivity": [
     {
       "repo": "MingoUwU",
-      "detail": "Repository commit update",
+      "detail": "Obsidian & Gold editorial profile UI",
       "lang": "JavaScript",
-      "meta": "Dec 20"
+      "meta": "Active"
     },
     {
-      "repo": "cake-store",
-      "detail": "Repository commit update",
-      "lang": "TypeScript",
-      "meta": "Dec 19"
+      "repo": "dart-lab",
+      "detail": "Flutter cross-platform architecture",
+      "lang": "Dart",
+      "meta": "266 commits"
     },
     {
-      "repo": "Kahoot",
-      "detail": "Repository commit update",
-      "lang": "JavaScript",
-      "meta": "Oct 05"
+      "repo": "csharp-lab",
+      "detail": ".NET clean services & data layer",
+      "lang": "C#",
+      "meta": "210 commits"
     }
   ],
   "featuredTracks": [

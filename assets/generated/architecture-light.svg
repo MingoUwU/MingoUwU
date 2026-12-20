@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="354" viewBox="0 0 960 354" fill="none" role="img" aria-label="Systems Architecture and Live Signal Topology">
+  <defs>
+    <linearGradient id="a4-bg-light" x1="0" y1="0" x2="960" y2="354" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F5"/>
+      <stop offset="100%" stop-color="#F3F1EA"/>
+    </linearGradient>
+    <pattern id="a4-dots-light" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#75736C" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <style>
+    @keyframes a4FlowFast {
+      from { stroke-dashoffset: 64; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes a4FlowMed {
+      from { stroke-dashoffset: 72; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes a4FlowRev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 64; }
+    }
+    .a4-fast {
+      stroke-dasharray: 7 11;
+      animation: a4FlowFast 2.2s linear infinite;
+    }
+    .a4-med {
+      stroke-dasharray: 5 11;
+      animation: a4FlowMed 3.0s linear infinite;
+    }
+    .a4-bus {
+      stroke-dasharray: 6 10;
+      animation: a4FlowFast 2.8s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .a4-fast, .a4-med, .a4-bus { animation: none; }
+    }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="958" height="352" rx="18" fill="url(#a4-bg-light)"/>
+  <rect x="1" y="1" width="958" height="352" rx="18" fill="url(#a4-dots-light)" stroke="#E2DFD5" stroke-width="1"/>
+
+  <!-- Section Header -->
+  <rect x="28" y="24" width="8" height="8" rx="2" fill="#C2410C"/>
+  <text x="44" y="32" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.6" fill="#141413">04 / SYSTEMS ARCHITECTURE &amp; TECHNOLOGY TOPOLOGY</text>
+  <text x="932" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" letter-spacing="0.8" fill="#75736C">END-TO-END PRODUCTION STACK</text>
+
+  <!-- Tier Zone Frames -->
+  <rect x="28" y="52" width="238" height="236" rx="14" fill="#F7F6F1" fill-opacity="0.72" stroke="#EAE7DF" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="44" y="72" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.1" font-weight="700" letter-spacing="1.2" fill="#B45309">TIER 01 // CLIENTS &amp; EDGE</text>
+
+  <rect x="348" y="52" width="264" height="236" rx="14" fill="#F7F6F1" fill-opacity="0.72" stroke="#EAE7DF" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="364" y="72" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.1" font-weight="700" letter-spacing="1.2" fill="#C2410C">TIER 02 // SERVICES &amp; AI CORE</text>
+
+  <rect x="694" y="52" width="238" height="236" rx="14" fill="#F7F6F1" fill-opacity="0.72" stroke="#EAE7DF" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="710" y="72" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.1" font-weight="700" letter-spacing="1.2" fill="#047857">TIER 03 // DATA &amp; CLOUD</text>
+
+  <!-- Animated Curved Bezier Traces: Tier 01 -> Tier 02 -->
+  
+    <path d="M 252 128 C 300 128, 314 114, 362 114" stroke="#E2DFD5" stroke-width="1.3" fill="none"/>
+    <path d="M 252 128 C 300 128, 314 114, 362 114" stroke="#B45309" stroke-width="1.75" stroke-linecap="round" fill="none" class="a4-fast"/>
+  
+    <path d="M 252 128 C 304 128, 314 178, 362 178" stroke="#E2DFD5" stroke-width="1.3" fill="none"/>
+    <path d="M 252 128 C 304 128, 314 178, 362 178" stroke="#C2410C" stroke-width="1.75" stroke-linecap="round" fill="none" class="a4-med"/>
+  
+    <path d="M 252 222 C 300 222, 314 178, 362 178" stroke="#E2DFD5" stroke-width="1.3" fill="none"/>
+    <path d="M 252 222 C 300 222, 314 178, 362 178" stroke="#B45309" stroke-width="1.75" stroke-linecap="round" fill="none" class="a4-fast"/>
+  
+    <path d="M 252 222 C 300 222, 314 242, 362 242" stroke="#E2DFD5" stroke-width="1.3" fill="none"/>
+    <path d="M 252 222 C 300 222, 314 242, 362 242" stroke="#648DC4" stroke-width="1.75" stroke-linecap="round" fill="none" class="a4-med"/>
+
+  <!-- Protocol Callout T1 -> T2 -->
+  <rect x="275" y="164" width="66" height="19" rx="6" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+  <text x="308" y="176.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="700" fill="#B45309">REST/GQL</text>
+
+  <!-- Animated Curved Bezier Traces: Tier 02 -> Tier 03 -->
+  
+    <path d="M 598 114 C 646 114, 658 114, 708 114" stroke="#E2DFD5" stroke-width="1.3" fill="none"/>
+    <path d="M 598 114 C 646 114, 658 114, 708 114" stroke="#047857" stroke-width="1.75" stroke-linecap="round" fill="none" class="a4-fast"/>
+  
+    <path d="M 598 178 C 646 178, 658 178, 708 178" stroke="#E2DFD5" stroke-width="1.3" fill="none"/>
+    <path d="M 598 178 C 646 178, 658 178, 708 178" stroke="#B45309" stroke-width="1.75" stroke-linecap="round" fill="none" class="a4-fast"/>
+  
+    <path d="M 598 242 C 646 242, 658 114, 708 114" stroke="#E2DFD5" stroke-width="1.3" fill="none"/>
+    <path d="M 598 242 C 646 242, 658 114, 708 114" stroke="#648DC4" stroke-width="1.75" stroke-linecap="round" fill="none" class="a4-med"/>
+  
+    <path d="M 598 242 C 646 242, 658 242, 708 242" stroke="#E2DFD5" stroke-width="1.3" fill="none"/>
+    <path d="M 598 242 C 646 242, 658 242, 708 242" stroke="#C2410C" stroke-width="1.75" stroke-linecap="round" fill="none" class="a4-med"/>
+
+  <!-- Protocol Callout T2 -> T3 -->
+  <rect x="619" y="164" width="66" height="19" rx="6" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+  <text x="652" y="176.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="700" fill="#047857">SQL/OCI</text>
+
+  <!-- TIER 01 NODES -->
+  
+    <g transform="translate(42, 94)">
+      <rect width="210" height="68" rx="12" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+      <rect x="0.5" y="12" width="2.6" height="44" rx="1.3" fill="#3EB5A3"/>
+      <rect x="12" y="20" width="28" height="28" rx="8" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+      <g transform="translate(18, 26)"><rect x="3" y="1" width="10" height="14" rx="2" stroke="#3EB5A3" stroke-width="1.4" fill="none"/><circle cx="8" cy="12" r="1" fill="#3EB5A3"/></g>
+      <text x="50" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#141413">Flutter · Dart</text>
+      <text x="50" y="47" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.1" fill="#75736C">iOS · Android · Cross-Platform</text>
+      
+      <circle cx="210" cy="34" r="3.2" fill="#FFFFFF" stroke="#3EB5A3" stroke-width="1.6"/>
+    </g>
+  
+    <g transform="translate(42, 188)">
+      <rect width="210" height="68" rx="12" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+      <rect x="0.5" y="12" width="2.6" height="44" rx="1.3" fill="#B45309"/>
+      <rect x="12" y="20" width="28" height="28" rx="8" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+      <g transform="translate(18, 26)"><circle cx="8" cy="8" r="6" stroke="#B45309" stroke-width="1.4" fill="none"/><ellipse cx="8" cy="8" rx="2.8" ry="6" stroke="#B45309" stroke-width="1.2" fill="none"/><line x1="2" y1="8" x2="14" y2="8" stroke="#B45309" stroke-width="1.2"/></g>
+      <text x="50" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#141413">React · TypeScript</text>
+      <text x="50" y="47" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.1" fill="#75736C">Modern Web UI · JS / TS</text>
+      
+      <circle cx="210" cy="34" r="3.2" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+    </g>
+
+  <!-- TIER 02 NODES -->
+  
+    <g transform="translate(362, 86)">
+      <rect width="236" height="56" rx="12" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+      <rect x="0.5" y="12" width="2.6" height="32" rx="1.3" fill="#5DB075"/>
+      <rect x="12" y="14" width="28" height="28" rx="8" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+      <g transform="translate(18, 20)"><path d="M 3 5 L 8 2 L 13 5 L 13 11 L 8 14 L 3 11 Z" stroke="#5DB075" stroke-width="1.4" fill="none"/><circle cx="8" cy="8" r="2" fill="#5DB075"/></g>
+      <text x="50" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#141413">C# · .NET Core</text>
+      <text x="50" y="41" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.1" fill="#75736C">Clean Architecture · APIs</text>
+      <circle cx="0" cy="28" r="3.2" fill="#FFFFFF" stroke="#5DB075" stroke-width="1.6"/>
+      <circle cx="236" cy="28" r="3.2" fill="#FFFFFF" stroke="#5DB075" stroke-width="1.6"/>
+    </g>
+  
+    <g transform="translate(362, 150)">
+      <rect width="236" height="56" rx="12" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+      <rect x="0.5" y="12" width="2.6" height="32" rx="1.3" fill="#C2410C"/>
+      <rect x="12" y="14" width="28" height="28" rx="8" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+      <g transform="translate(18, 20)"><path d="M 4 4 L 8 8 L 4 12 M 9 12 L 13 12" stroke="#C2410C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+      <text x="50" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#141413">Node.js · Java · C++</text>
+      <text x="50" y="41" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.1" fill="#75736C">Runtime · Systems · Tooling</text>
+      <circle cx="0" cy="28" r="3.2" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.6"/>
+      <circle cx="236" cy="28" r="3.2" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.6"/>
+    </g>
+  
+    <g transform="translate(362, 214)">
+      <rect width="236" height="56" rx="12" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+      <rect x="0.5" y="12" width="2.6" height="32" rx="1.3" fill="#648DC4"/>
+      <rect x="12" y="14" width="28" height="28" rx="8" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+      <g transform="translate(18, 20)"><path d="M 8 1 L 9.8 6.2 L 15 8 L 9.8 9.8 L 8 15 L 6.2 9.8 L 1 8 L 6.2 6.2 Z" stroke="#648DC4" stroke-width="1.3" fill="#648DC4" fill-opacity="0.22"/></g>
+      <text x="50" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#141413">Python · RAG Engine</text>
+      <text x="50" y="41" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.1" fill="#75736C">Applied AI · Retrieval Pipelines</text>
+      <circle cx="0" cy="28" r="3.2" fill="#FFFFFF" stroke="#648DC4" stroke-width="1.6"/>
+      <circle cx="236" cy="28" r="3.2" fill="#FFFFFF" stroke="#648DC4" stroke-width="1.6"/>
+    </g>
+
+  <!-- TIER 03 NODES -->
+  
+    <g transform="translate(708, 86)">
+      <rect width="210" height="56" rx="12" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+      <rect x="0.5" y="12" width="2.6" height="32" rx="1.3" fill="#648DC4"/>
+      <rect x="12" y="14" width="28" height="28" rx="8" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+      <g transform="translate(18, 20)"><ellipse cx="8" cy="4" rx="5.5" ry="2.2" stroke="#648DC4" stroke-width="1.4" fill="none"/><path d="M 2.5 4 L 2.5 12 C 2.5 13.3 5 14.2 8 14.2 C 11 14.2 13.5 13.3 13.5 12 L 13.5 4" stroke="#648DC4" stroke-width="1.4" fill="none"/><path d="M 2.5 8 C 2.5 9.3 5 10.2 8 10.2 C 11 10.2 13.5 9.3 13.5 8" stroke="#648DC4" stroke-width="1.2" fill="none"/></g>
+      <text x="50" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#141413">PostgreSQL · MySQL</text>
+      <text x="50" y="41" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.1" fill="#75736C">Relational Modeling · Indexing</text>
+      <circle cx="0" cy="28" r="3.2" fill="#FFFFFF" stroke="#648DC4" stroke-width="1.6"/>
+      
+    </g>
+  
+    <g transform="translate(708, 150)">
+      <rect width="210" height="56" rx="12" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+      <rect x="0.5" y="12" width="2.6" height="32" rx="1.3" fill="#047857"/>
+      <rect x="12" y="14" width="28" height="28" rx="8" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+      <g transform="translate(18, 20)"><path d="M 4.5 12.5 L 12 12.5 C 13.7 12.5 14.8 11.4 14.8 9.9 C 14.8 8.5 13.8 7.5 12.4 7.4 C 12 5 10 3.5 7.8 3.5 C 5.5 3.5 3.8 5.2 3.5 7.5 C 2.2 7.8 1.2 8.9 1.2 10.2 C 1.2 11.5 2.5 12.5 4.5 12.5 Z" stroke="#047857" stroke-width="1.4" fill="none"/></g>
+      <text x="50" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#141413">Docker · Multi-Cloud</text>
+      <text x="50" y="41" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.1" fill="#75736C">AWS · Azure · Google Cloud</text>
+      <circle cx="0" cy="28" r="3.2" fill="#FFFFFF" stroke="#047857" stroke-width="1.6"/>
+      
+    </g>
+  
+    <g transform="translate(708, 214)">
+      <rect width="210" height="56" rx="12" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+      <rect x="0.5" y="12" width="2.6" height="32" rx="1.3" fill="#B45309"/>
+      <rect x="12" y="14" width="28" height="28" rx="8" fill="#F1EFE8" stroke="#EAE7DF" stroke-width="1"/>
+      <g transform="translate(18, 20)"><circle cx="4" cy="4" r="2.2" stroke="#B45309" stroke-width="1.4" fill="none"/><circle cx="12" cy="12" r="2.2" stroke="#B45309" stroke-width="1.4" fill="none"/><path d="M 4 6.2 L 4 10 C 4 11.2 5 12 6.5 12 L 9.8 12" stroke="#B45309" stroke-width="1.4" fill="none"/></g>
+      <text x="50" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#141413">GitHub Actions</text>
+      <text x="50" y="41" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.1" fill="#75736C">Automated CI/CD · Telemetry</text>
+      <circle cx="0" cy="28" r="3.2" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+      
+    </g>
+
+  <!-- Bottom Live Bus Line -->
+  <line x1="28" y1="308" x2="932" y2="308" stroke="#EAE7DF" stroke-width="1"/>
+  <line x1="28" y1="308" x2="932" y2="308" stroke="#B45309" stroke-width="1.2" stroke-opacity="0.45" class="a4-bus"/>
+  <text x="28" y="331" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.4" font-weight="600" letter-spacing="0.8" fill="#75736C">CORE LANGUAGES: DART · C# · PYTHON · TYPESCRIPT · JAVASCRIPT · JAVA · C++</text>
+  <text x="932" y="331" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.4" font-weight="700" letter-spacing="1" fill="#B45309">DESIGN → BUILD → OBSERVE → SHIP</text>
+</svg>

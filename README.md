@@ -17,18 +17,25 @@
   <img alt="Live Engineering Rhythm, Languages and Activity" src="./assets/generated/studio-dark.svg" width="100%" />
 </picture>
 
-<!-- 04 / Selected Work & Tactile Tech Stack Gallery -->
+<!-- 04 / Systems Architecture & Live Box-to-Box Signal Topology -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/architecture-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/architecture-light.svg" />
+  <img alt="Systems Architecture and Live Signal Topology" src="./assets/generated/architecture-dark.svg" width="100%" />
+</picture>
+
+<!-- 05 / Selected Work & Engineering Tracks -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/gallery-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/gallery-light.svg" />
-  <img alt="Selected Work and Production Stack" src="./assets/generated/gallery-dark.svg" width="100%" />
+  <img alt="Selected Work and Engineering Tracks" src="./assets/generated/gallery-dark.svg" width="100%" />
 </picture>
 
 <sub><a href="https://github.com/MingoUwU?tab=repositories">All Repositories</a> &nbsp;·&nbsp; <a href="https://github.com/DoawnLet/Model_RAG_MenuGreen">Model_RAG_MenuGreen</a> &nbsp;·&nbsp; <a href="https://github.com/MingoUwU/MingoUwU">Profile Engine Source</a></sub>
 
 <br /><br />
 
-<!-- 05 / 3D Contribution Skyline -->
+<!-- 06 / 3D Contribution Skyline -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/section-contrib-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/section-contrib-light.svg" />

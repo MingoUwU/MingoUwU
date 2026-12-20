@@ -1028,6 +1028,143 @@ function renderStudioSvg(config, data, theme, syncedDate) {
 `;
 }
 
+function renderArchitectureSvg(theme) {
+  const node = (x, y, w, h, title, sub, color, iconSvg, leftPort, rightPort) => `
+    <g transform="translate(${x}, ${y})">
+      <rect width="${w}" height="${h}" rx="12" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+      <rect x="0.5" y="12" width="2.6" height="${h - 24}" rx="1.3" fill="${color}"/>
+      <rect x="12" y="${Math.round((h - 28) / 2)}" width="28" height="28" rx="8" fill="${theme.pillBg}" stroke="${theme.borderSubtle}" stroke-width="1"/>
+      <g transform="translate(18, ${Math.round((h - 16) / 2)})">${iconSvg(color)}</g>
+      <text x="50" y="${Math.round(h / 2) - 2}" font-family="${FONT_SANS}" font-size="12.4" font-weight="700" fill="${theme.ink}">${escapeXml(title)}</text>
+      <text x="50" y="${Math.round(h / 2) + 13}" font-family="${FONT_MONO}" font-size="9.1" fill="${theme.inkMuted}">${escapeXml(sub)}</text>
+      ${leftPort ? `<circle cx="0" cy="${Math.round(h / 2)}" r="3.2" fill="${theme.cardBg}" stroke="${color}" stroke-width="1.6"/>` : ""}
+      ${rightPort ? `<circle cx="${w}" cy="${Math.round(h / 2)}" r="3.2" fill="${theme.cardBg}" stroke="${color}" stroke-width="1.6"/>` : ""}
+    </g>`;
+
+  const iconMobile = (c) =>
+    `<rect x="3" y="1" width="10" height="14" rx="2" stroke="${c}" stroke-width="1.4" fill="none"/><circle cx="8" cy="12" r="1" fill="${c}"/>`;
+  const iconWeb = (c) =>
+    `<circle cx="8" cy="8" r="6" stroke="${c}" stroke-width="1.4" fill="none"/><ellipse cx="8" cy="8" rx="2.8" ry="6" stroke="${c}" stroke-width="1.2" fill="none"/><line x1="2" y1="8" x2="14" y2="8" stroke="${c}" stroke-width="1.2"/>`;
+  const iconApi = (c) =>
+    `<path d="M 3 5 L 8 2 L 13 5 L 13 11 L 8 14 L 3 11 Z" stroke="${c}" stroke-width="1.4" fill="none"/><circle cx="8" cy="8" r="2" fill="${c}"/>`;
+  const iconNode = (c) =>
+    `<path d="M 4 4 L 8 8 L 4 12 M 9 12 L 13 12" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  const iconAi = (c) =>
+    `<path d="M 8 1 L 9.8 6.2 L 15 8 L 9.8 9.8 L 8 15 L 6.2 9.8 L 1 8 L 6.2 6.2 Z" stroke="${c}" stroke-width="1.3" fill="${c}" fill-opacity="0.22"/>`;
+  const iconDb = (c) =>
+    `<ellipse cx="8" cy="4" rx="5.5" ry="2.2" stroke="${c}" stroke-width="1.4" fill="none"/><path d="M 2.5 4 L 2.5 12 C 2.5 13.3 5 14.2 8 14.2 C 11 14.2 13.5 13.3 13.5 12 L 13.5 4" stroke="${c}" stroke-width="1.4" fill="none"/><path d="M 2.5 8 C 2.5 9.3 5 10.2 8 10.2 C 11 10.2 13.5 9.3 13.5 8" stroke="${c}" stroke-width="1.2" fill="none"/>`;
+  const iconCloud = (c) =>
+    `<path d="M 4.5 12.5 L 12 12.5 C 13.7 12.5 14.8 11.4 14.8 9.9 C 14.8 8.5 13.8 7.5 12.4 7.4 C 12 5 10 3.5 7.8 3.5 C 5.5 3.5 3.8 5.2 3.5 7.5 C 2.2 7.8 1.2 8.9 1.2 10.2 C 1.2 11.5 2.5 12.5 4.5 12.5 Z" stroke="${c}" stroke-width="1.4" fill="none"/>`;
+  const iconCi = (c) =>
+    `<circle cx="4" cy="4" r="2.2" stroke="${c}" stroke-width="1.4" fill="none"/><circle cx="12" cy="12" r="2.2" stroke="${c}" stroke-width="1.4" fill="none"/><path d="M 4 6.2 L 4 10 C 4 11.2 5 12 6.5 12 L 9.8 12" stroke="${c}" stroke-width="1.4" fill="none"/>`;
+
+  const trace = (d, color, cls) => `
+    <path d="${d}" stroke="${theme.border}" stroke-width="1.3" fill="none"/>
+    <path d="${d}" stroke="${color}" stroke-width="1.75" stroke-linecap="round" fill="none" class="${cls}"/>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="354" viewBox="0 0 960 354" fill="none" role="img" aria-label="Systems Architecture and Live Signal Topology">
+  <defs>
+    <linearGradient id="a4-bg-${theme.id}" x1="0" y1="0" x2="960" y2="354" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${theme.bgTop}"/>
+      <stop offset="100%" stop-color="${theme.bgBot}"/>
+    </linearGradient>
+    <pattern id="a4-dots-${theme.id}" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="${theme.inkMuted}" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <style>
+    @keyframes a4FlowFast {
+      from { stroke-dashoffset: 64; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes a4FlowMed {
+      from { stroke-dashoffset: 72; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes a4FlowRev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 64; }
+    }
+    .a4-fast {
+      stroke-dasharray: 7 11;
+      animation: a4FlowFast 2.2s linear infinite;
+    }
+    .a4-med {
+      stroke-dasharray: 5 11;
+      animation: a4FlowMed 3.0s linear infinite;
+    }
+    .a4-bus {
+      stroke-dasharray: 6 10;
+      animation: a4FlowFast 2.8s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .a4-fast, .a4-med, .a4-bus { animation: none; }
+    }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="958" height="352" rx="18" fill="url(#a4-bg-${theme.id})"/>
+  <rect x="1" y="1" width="958" height="352" rx="18" fill="url(#a4-dots-${theme.id})" stroke="${theme.border}" stroke-width="1"/>
+
+  <!-- Section Header -->
+  <rect x="28" y="24" width="8" height="8" rx="2" fill="${theme.terracotta}"/>
+  <text x="44" y="32" font-family="${FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.6" fill="${theme.ink}">04 / SYSTEMS ARCHITECTURE &amp; TECHNOLOGY TOPOLOGY</text>
+  <text x="932" y="32" text-anchor="end" font-family="${FONT_MONO}" font-size="9.8" letter-spacing="0.8" fill="${theme.inkMuted}">END-TO-END PRODUCTION STACK</text>
+
+  <!-- Tier Zone Frames -->
+  <rect x="28" y="52" width="238" height="236" rx="14" fill="${theme.cardBgAlt}" fill-opacity="0.72" stroke="${theme.borderSubtle}" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="44" y="72" font-family="${FONT_MONO}" font-size="9.1" font-weight="700" letter-spacing="1.2" fill="${theme.gold}">TIER 01 // CLIENTS &amp; EDGE</text>
+
+  <rect x="348" y="52" width="264" height="236" rx="14" fill="${theme.cardBgAlt}" fill-opacity="0.72" stroke="${theme.borderSubtle}" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="364" y="72" font-family="${FONT_MONO}" font-size="9.1" font-weight="700" letter-spacing="1.2" fill="${theme.terracotta}">TIER 02 // SERVICES &amp; AI CORE</text>
+
+  <rect x="694" y="52" width="238" height="236" rx="14" fill="${theme.cardBgAlt}" fill-opacity="0.72" stroke="${theme.borderSubtle}" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="710" y="72" font-family="${FONT_MONO}" font-size="9.1" font-weight="700" letter-spacing="1.2" fill="${theme.sage}">TIER 03 // DATA &amp; CLOUD</text>
+
+  <!-- Animated Curved Bezier Traces: Tier 01 -> Tier 02 -->
+  ${trace("M 252 128 C 300 128, 314 114, 362 114", theme.gold, "a4-fast")}
+  ${trace("M 252 128 C 304 128, 314 178, 362 178", theme.terracotta, "a4-med")}
+  ${trace("M 252 222 C 300 222, 314 178, 362 178", theme.gold, "a4-fast")}
+  ${trace("M 252 222 C 300 222, 314 242, 362 242", "#648DC4", "a4-med")}
+
+  <!-- Protocol Callout T1 -> T2 -->
+  <rect x="275" y="164" width="66" height="19" rx="6" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+  <text x="308" y="176.5" text-anchor="middle" font-family="${FONT_MONO}" font-size="8.2" font-weight="700" fill="${theme.gold}">REST/GQL</text>
+
+  <!-- Animated Curved Bezier Traces: Tier 02 -> Tier 03 -->
+  ${trace("M 598 114 C 646 114, 658 114, 708 114", theme.sage, "a4-fast")}
+  ${trace("M 598 178 C 646 178, 658 178, 708 178", theme.gold, "a4-fast")}
+  ${trace("M 598 242 C 646 242, 658 114, 708 114", "#648DC4", "a4-med")}
+  ${trace("M 598 242 C 646 242, 658 242, 708 242", theme.terracotta, "a4-med")}
+
+  <!-- Protocol Callout T2 -> T3 -->
+  <rect x="619" y="164" width="66" height="19" rx="6" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+  <text x="652" y="176.5" text-anchor="middle" font-family="${FONT_MONO}" font-size="8.2" font-weight="700" fill="${theme.sage}">SQL/OCI</text>
+
+  <!-- TIER 01 NODES -->
+  ${node(42, 94, 210, 68, "Flutter · Dart", "iOS · Android · Cross-Platform", "#3EB5A3", iconMobile, false, true)}
+  ${node(42, 188, 210, 68, "React · TypeScript", "Modern Web UI · JS / TS", theme.gold, iconWeb, false, true)}
+
+  <!-- TIER 02 NODES -->
+  ${node(362, 86, 236, 56, "C# · .NET Core", "Clean Architecture · APIs", "#5DB075", iconApi, true, true)}
+  ${node(362, 150, 236, 56, "Node.js · Java · C++", "Runtime · Systems · Tooling", theme.terracotta, iconNode, true, true)}
+  ${node(362, 214, 236, 56, "Python · RAG Engine", "Applied AI · Retrieval Pipelines", "#648DC4", iconAi, true, true)}
+
+  <!-- TIER 03 NODES -->
+  ${node(708, 86, 210, 56, "PostgreSQL · MySQL", "Relational Modeling · Indexing", "#648DC4", iconDb, true, false)}
+  ${node(708, 150, 210, 56, "Docker · Multi-Cloud", "AWS · Azure · Google Cloud", theme.sage, iconCloud, true, false)}
+  ${node(708, 214, 210, 56, "GitHub Actions", "Automated CI/CD · Telemetry", theme.gold, iconCi, true, false)}
+
+  <!-- Bottom Live Bus Line -->
+  <line x1="28" y1="308" x2="932" y2="308" stroke="${theme.borderSubtle}" stroke-width="1"/>
+  <line x1="28" y1="308" x2="932" y2="308" stroke="${theme.gold}" stroke-width="1.2" stroke-opacity="0.45" class="a4-bus"/>
+  <text x="28" y="331" font-family="${FONT_MONO}" font-size="9.4" font-weight="600" letter-spacing="0.8" fill="${theme.inkMuted}">CORE LANGUAGES: DART · C# · PYTHON · TYPESCRIPT · JAVASCRIPT · JAVA · C++</text>
+  <text x="932" y="331" text-anchor="end" font-family="${FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="1" fill="${theme.gold}">DESIGN → BUILD → OBSERVE → SHIP</text>
+</svg>
+`;
+}
+
 function renderGallerySvg(config, data, theme) {
   const langCountMap = new Map(
     (data.languages ?? []).map((l) => [l.name.toLowerCase(), l.count]),
@@ -1098,79 +1235,40 @@ function renderGallerySvg(config, data, theme) {
     })
     .join("");
 
-  // Kinetic 3-Tier Live Systems Topology Ribbon (Obsidian & Champagne Gold)
-  const topoTier = (x, title, tech, color, tag) => `
-    <g transform="translate(${x}, 306)">
-      <rect width="262" height="54" rx="11" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
-      <rect x="0.5" y="12" width="2.6" height="30" rx="1.3" fill="${color}"/>
-      <text x="15" y="23" font-family="${FONT_MONO}" font-size="8.6" font-weight="700" letter-spacing="1.1" fill="${color}">${escapeXml(tag)}</text>
-      <text x="248" y="23" text-anchor="end" font-family="${FONT_MONO}" font-size="8.8" fill="${theme.inkMuted}">${escapeXml(title)}</text>
-      <text x="15" y="42" font-family="${FONT_SANS}" font-size="11.6" font-weight="600" fill="${theme.ink}">${escapeXml(tech)}</text>
-    </g>`;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="386" viewBox="0 0 960 386" fill="none" role="img" aria-label="Selected Systems and Live Architecture Topology">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="302" viewBox="0 0 960 302" fill="none" role="img" aria-label="Selected Work and Engineering Tracks">
   <defs>
-    <linearGradient id="g4-bg-${theme.id}" x1="0" y1="0" x2="960" y2="386" gradientUnits="userSpaceOnUse">
+    <linearGradient id="g4-bg-${theme.id}" x1="0" y1="0" x2="960" y2="302" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="${theme.bgTop}"/>
       <stop offset="100%" stop-color="${theme.bgBot}"/>
     </linearGradient>
   </defs>
 
   <style>
-    @keyframes g4Flow {
-      from { stroke-dashoffset: 48; }
+    @keyframes g4LinkFlow {
+      from { stroke-dashoffset: 40; }
       to { stroke-dashoffset: 0; }
     }
-    @keyframes g4FlowSlow {
-      from { stroke-dashoffset: 56; }
-      to { stroke-dashoffset: 0; }
-    }
-    .g4-bus-fast {
-      stroke-dasharray: 6 10;
-      animation: g4Flow 2.1s linear infinite;
-    }
-    .g4-bus-slow {
-      stroke-dasharray: 5 9;
-      animation: g4FlowSlow 2.9s linear infinite;
+    .g4-link {
+      stroke-dasharray: 4 7;
+      animation: g4LinkFlow 2.6s linear infinite;
     }
     @media (prefers-reduced-motion: reduce) {
-      .g4-bus-fast, .g4-bus-slow { animation: none; }
+      .g4-link { animation: none; }
     }
   </style>
 
-  <rect x="1" y="1" width="958" height="384" rx="18" fill="url(#g4-bg-${theme.id})" stroke="${theme.border}" stroke-width="1"/>
+  <rect x="1" y="1" width="958" height="300" rx="18" fill="url(#g4-bg-${theme.id})" stroke="${theme.border}" stroke-width="1"/>
 
   <rect x="28" y="25" width="8" height="8" rx="2" fill="${theme.gold}"/>
-  <text x="44" y="33" font-family="${FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.6" fill="${theme.ink}">04 / SELECTED WORK &amp; LIVE SYSTEMS TOPOLOGY</text>
+  <text x="44" y="33" font-family="${FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.6" fill="${theme.ink}">05 / SELECTED WORK &amp; ENGINEERING TRACKS</text>
   <text x="932" y="33" text-anchor="end" font-family="${FONT_MONO}" font-size="9.8" letter-spacing="0.8" fill="${theme.inkMuted}">PINNED REPOSITORIES  ·  PRIVATE ENGINEERING LABS</text>
 
+  <!-- Subtle Animated Connector Bridge Between Cards -->
+  <line x1="472" y1="114" x2="488" y2="114" stroke="${theme.gold}" stroke-width="1.3" stroke-opacity="0.6" class="g4-link"/>
+  <line x1="472" y1="232" x2="488" y2="232" stroke="${theme.terracotta}" stroke-width="1.3" stroke-opacity="0.6" class="g4-link"/>
+  <line x1="480" y1="114" x2="480" y2="232" stroke="${theme.border}" stroke-width="1" stroke-dasharray="3 4"/>
+
   ${cards}
-
-  <line x1="28" y1="292" x2="932" y2="292" stroke="${theme.borderSubtle}" stroke-width="1"/>
-  <line x1="28" y1="292" x2="932" y2="292" stroke="${theme.gold}" stroke-width="1.2" stroke-opacity="0.4" class="g4-bus-slow"/>
-
-  <!-- Animated Inter-Tier Signal Connectors -->
-  <path d="M 290 326 C 314 326, 324 326, 349 326" stroke="${theme.border}" stroke-width="1.2" fill="none"/>
-  <path d="M 290 326 C 314 326, 324 326, 349 326" stroke="${theme.gold}" stroke-width="1.8" fill="none" class="g4-bus-fast"/>
-  <path d="M 290 340 C 314 340, 324 340, 349 340" stroke="${theme.border}" stroke-width="1.2" fill="none"/>
-  <path d="M 290 340 C 314 340, 324 340, 349 340" stroke="${theme.terracotta}" stroke-width="1.5" fill="none" class="g4-bus-slow"/>
-
-  <path d="M 611 326 C 635 326, 645 326, 670 326" stroke="${theme.border}" stroke-width="1.2" fill="none"/>
-  <path d="M 611 326 C 635 326, 645 326, 670 326" stroke="${theme.terracotta}" stroke-width="1.8" fill="none" class="g4-bus-fast"/>
-  <path d="M 611 340 C 635 340, 645 340, 670 340" stroke="${theme.border}" stroke-width="1.2" fill="none"/>
-  <path d="M 611 340 C 635 340, 645 340, 670 340" stroke="${theme.sage}" stroke-width="1.5" fill="none" class="g4-bus-slow"/>
-
-  <!-- Protocol Micro-Pills -->
-  <rect x="297" y="324" width="45" height="18" rx="5" fill="${theme.pillBg}" stroke="${theme.border}" stroke-width="1"/>
-  <text x="319.5" y="336" text-anchor="middle" font-family="${FONT_MONO}" font-size="7.8" font-weight="700" fill="${theme.gold}">API</text>
-
-  <rect x="618" y="324" width="45" height="18" rx="5" fill="${theme.pillBg}" stroke="${theme.border}" stroke-width="1"/>
-  <text x="640.5" y="336" text-anchor="middle" font-family="${FONT_MONO}" font-size="7.8" font-weight="700" fill="${theme.sage}">OCI</text>
-
-  <!-- 3 Production Stack Tiers -->
-  ${topoTier(28, "MOBILE & WEB", "Flutter · Dart · React · TS", theme.gold, "01 // CLIENTS")}
-  ${topoTier(349, "SERVICES & AI", "C# / .NET · Python RAG · Node", theme.terracotta, "02 // CORE ENGINE")}
-  ${topoTier(670, "DATA & CLOUD", "PostgreSQL · Docker · AWS/GCP", theme.sage, "03 // INFRA & CI")}
 </svg>
 `;
 }
@@ -1179,7 +1277,7 @@ function renderContribHeaderSvg(theme) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="44" viewBox="0 0 960 44" fill="none" role="img" aria-label="3D Contribution Skyline Header">
   <rect x="1" y="1" width="958" height="42" rx="12" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
   <rect x="20" y="18" width="8" height="8" rx="2" fill="${theme.terracotta}"/>
-  <text x="36" y="26" font-family="${FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.6" fill="${theme.ink}">05 / 3D CONTRIBUTION SKYLINE</text>
+  <text x="36" y="26" font-family="${FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.6" fill="${theme.ink}">06 / 3D CONTRIBUTION SKYLINE</text>
   <text x="940" y="26" text-anchor="end" font-family="${FONT_MONO}" font-size="9.8" letter-spacing="0.8" fill="${theme.inkMuted}">AUTOMATED DAILY RENDER · ADAPTIVE THEME</text>
 </svg>
 `;
@@ -1332,6 +1430,11 @@ async function main() {
         "utf8",
       ),
       writeFile(
+        path.join(OUTPUT_DIR, `architecture-${theme.id}.svg`),
+        renderArchitectureSvg(theme),
+        "utf8",
+      ),
+      writeFile(
         path.join(OUTPUT_DIR, `gallery-${theme.id}.svg`),
         renderGallerySvg(config, telemetry, theme),
         "utf8",
@@ -1356,7 +1459,7 @@ async function main() {
     "utf8",
   );
 
-  console.log(`[profile] Rendered 18 v4 Obsidian & Gold SVGs into ${OUTPUT_DIR}`);
+  console.log(`[profile] Rendered 20 v4.6 Obsidian & Gold Kinetic SVGs into ${OUTPUT_DIR}`);
 }
 
 main().catch((error) => {
