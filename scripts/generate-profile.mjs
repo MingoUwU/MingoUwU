@@ -220,6 +220,20 @@ function buildMonotoneSpline(points, baselineY) {
   return { line, area };
 }
 
+function polar(cx, cy, r, angleRad) {
+  return {
+    x: cx + r * Math.cos(angleRad),
+    y: cy + r * Math.sin(angleRad),
+  };
+}
+
+function describeArc(cx, cy, r, startAngle, endAngle) {
+  const start = polar(cx, cy, r, startAngle);
+  const end = polar(cx, cy, r, endAngle);
+  const largeArc = endAngle - startAngle > Math.PI ? 1 : 0;
+  return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+}
+
 // ---------- Data Collectors ----------
 
 async function parseLocalSnapshot(config) {
@@ -588,6 +602,33 @@ function renderHeroSvg(config, data, theme, syncedDate, coverDataUri) {
     })
     .join("");
 
+  // Kinetic Horology Orbital Astrolabe + 3 Levitating Isometric Obsidian/Gold Planes
+  const ox = 758;
+  const oy = 148;
+  const ticks = Array.from({ length: 48 }, (_, i) => {
+    const a = (i / 48) * Math.PI * 2;
+    const isMajor = i % 6 === 0;
+    const p1 = polar(ox, oy, isMajor ? 77 : 80, a);
+    const p2 = polar(ox, oy, 85, a);
+    return `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${isMajor ? theme.gold : theme.borderBright}" stroke-width="${isMajor ? "1.4" : "0.85"}" stroke-opacity="${isMajor ? "0.8" : "0.5"}"/>`;
+  }).join("");
+
+  const isoFillTop = theme.id === "dark" ? "#1C1915" : "#FAF5EB";
+  const isoFillLeft = theme.id === "dark" ? "#131214" : "#EFECE4";
+  const isoFillRight = theme.id === "dark" ? "#0D0E11" : "#E5E0D5";
+
+  const isoPlane = (cy, label, accentColor, cls) => `
+    <g class="${cls}">
+      <polygon points="${ox},${cy - 22} ${ox + 54},${cy} ${ox},${cy + 22} ${ox - 54},${cy}" fill="${isoFillTop}" fill-opacity="0.86" stroke="${accentColor}" stroke-width="1.2"/>
+      <polygon points="${ox - 54},${cy} ${ox},${cy + 22} ${ox},${cy + 28} ${ox - 54},${cy + 6}" fill="${isoFillLeft}" stroke="${theme.border}" stroke-width="0.85"/>
+      <polygon points="${ox + 54},${cy} ${ox},${cy + 22} ${ox},${cy + 28} ${ox + 54},${cy + 6}" fill="${isoFillRight}" stroke="${theme.border}" stroke-width="0.85"/>
+      <path d="M ${ox - 26} ${cy} L ${ox} ${cy - 10.5} L ${ox + 26} ${cy} L ${ox} ${cy + 10.5} Z" stroke="${accentColor}" stroke-width="0.8" stroke-opacity="0.5" fill="none"/>
+      <circle cx="${ox}" cy="${cy}" r="2.8" fill="${accentColor}"/>
+      <line x1="${ox + 54}" y1="${cy}" x2="858" y2="${cy}" stroke="${accentColor}" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="2 3"/>
+      <circle cx="858" cy="${cy}" r="2" fill="${accentColor}"/>
+      <text x="866" y="${cy + 3.2}" font-family="${FONT_MONO}" font-size="8.6" font-weight="700" letter-spacing="1" fill="${accentColor}">${label}</text>
+    </g>`;
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" fill="none" role="img" aria-label="${escapeXml(identity.name)} — ${escapeXml(identity.role)}">
   <defs>
     <clipPath id="h4-clip-${theme.id}">
@@ -625,13 +666,52 @@ function renderHeroSvg(config, data, theme, syncedDate, coverDataUri) {
       75% { transform: scale(2.5); opacity: 0; }
       100% { transform: scale(2.5); opacity: 0; }
     }
+    @keyframes spinCw {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCcw {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes lev1 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4.5px); }
+    }
+    @keyframes lev2 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes lev3 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(2.5px); }
+    }
+    @keyframes spineFlow {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
     .gold-beacon {
       transform-box: fill-box;
       transform-origin: center;
       animation: amberPulse 3s ease-out infinite;
     }
+    .astro-cw {
+      transform-origin: 758px 148px;
+      animation: spinCw 56s linear infinite;
+    }
+    .astro-ccw {
+      transform-origin: 758px 148px;
+      animation: spinCcw 38s linear infinite;
+    }
+    .iso-lev-1 { animation: lev1 5s ease-in-out infinite; }
+    .iso-lev-2 { animation: lev2 5s ease-in-out infinite 0.55s; }
+    .iso-lev-3 { animation: lev3 5s ease-in-out infinite 1.1s; }
+    .hero-spine {
+      stroke-dasharray: 5 9;
+      animation: spineFlow 2.6s linear infinite;
+    }
     @media (prefers-reduced-motion: reduce) {
-      .gold-beacon { animation: none; }
+      .gold-beacon, .astro-cw, .astro-ccw, .iso-lev-1, .iso-lev-2, .iso-lev-3, .hero-spine { animation: none; }
     }
   </style>
 
@@ -673,10 +753,34 @@ function renderHeroSvg(config, data, theme, syncedDate, coverDataUri) {
     </g>
 
     <!-- Commanding Display Name -->
-    <text x="38" y="178" font-family="${FONT_SANS}" font-size="46" font-weight="800" letter-spacing="-1.3" fill="url(#h4-title-${theme.id})">${escapeXml(identity.name)}</text>
+    <text x="38" y="176" font-family="${FONT_SANS}" font-size="45" font-weight="800" letter-spacing="-1.3" fill="url(#h4-title-${theme.id})">${escapeXml(identity.name)}</text>
 
-    <!-- Concise Grounded Engineering Statement -->
-    <text x="40" y="210" font-family="${FONT_SANS}" font-size="14.2" font-weight="400" fill="${theme.inkSecondary}">Crafting clean architectures, responsive interfaces, and automated engineering workflows.</text>
+    <!-- Concise Grounded Engineering Statement (2 balanced lines clear of orbital sculpture) -->
+    <text x="40" y="206" font-family="${FONT_SANS}" font-size="13.8" font-weight="400" fill="${theme.inkSecondary}">Crafting clean full-stack architectures, tactile interfaces,</text>
+    <text x="40" y="226" font-family="${FONT_SANS}" font-size="13.8" font-weight="400" fill="${theme.inkSecondary}">and automated engineering workflows in Vietnam.</text>
+
+    <!-- Right Kinetic Centerpiece: Horological Gold Orbital Ring & 3D Isometric Stack -->
+    <g>
+      <g class="astro-cw">
+        <circle cx="${ox}" cy="${oy}" r="80" stroke="${theme.border}" stroke-width="1" stroke-dasharray="5 5"/>
+        ${ticks}
+      </g>
+      <g class="astro-ccw">
+        <path d="${describeArc(ox, oy, 68, -0.75, 0.95)}" stroke="${theme.gold}" stroke-width="1.4" stroke-opacity="0.72" stroke-linecap="round" fill="none"/>
+        <path d="${describeArc(ox, oy, 68, 2.35, 4.05)}" stroke="${theme.terracotta}" stroke-width="1.4" stroke-opacity="0.65" stroke-linecap="round" fill="none"/>
+        <circle cx="${polar(ox, oy, 68, 0.95).x.toFixed(1)}" cy="${polar(ox, oy, 68, 0.95).y.toFixed(1)}" r="2.8" fill="${theme.gold}"/>
+        <circle cx="${polar(ox, oy, 68, 4.05).x.toFixed(1)}" cy="${polar(ox, oy, 68, 4.05).y.toFixed(1)}" r="2.8" fill="${theme.sage}"/>
+      </g>
+
+      <!-- Animated Vertical Signal Spine -->
+      <line x1="${ox}" y1="90" x2="${ox}" y2="206" stroke="${theme.border}" stroke-width="1.2"/>
+      <line x1="${ox}" y1="90" x2="${ox}" y2="206" stroke="${theme.gold}" stroke-width="1.6" class="hero-spine"/>
+
+      <!-- 3 Levitating Isometric Obsidian/Gold Layers -->
+      ${isoPlane(182, "CLOUD", theme.sage, "iso-lev-3")}
+      ${isoPlane(148, "CORE / AI", theme.terracotta, "iso-lev-2")}
+      ${isoPlane(114, "CLIENTS", theme.gold, "iso-lev-1")}
+    </g>
 
     <!-- Bottom Frosted Glass Telemetry Dock -->
     <rect x="32" y="256" width="896" height="78" rx="14" fill="${theme.glassBg}" fill-opacity="${theme.glassOpacity}" stroke="${theme.border}" stroke-width="1"/>
@@ -841,13 +945,34 @@ function renderStudioSvg(config, data, theme, syncedDate) {
       75% { transform: scale(2.4); opacity: 0; }
       100% { transform: scale(2.4); opacity: 0; }
     }
+    @keyframes splinePulse {
+      from { stroke-dashoffset: 320; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes railFlow {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
     .st-live-ring {
       transform-box: fill-box;
       transform-origin: center;
       animation: dotRipple 2.8s ease-out infinite;
     }
+    .st-peak-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dotRipple 3.6s ease-out infinite 0.9s;
+    }
+    .st-spline-packet {
+      stroke-dasharray: 28 292;
+      animation: splinePulse 5.2s linear infinite;
+    }
+    .st-rail-flow {
+      stroke-dasharray: 6 10;
+      animation: railFlow 3s linear infinite;
+    }
     @media (prefers-reduced-motion: reduce) {
-      .st-live-ring { animation: none; }
+      .st-live-ring, .st-peak-ring, .st-spline-packet, .st-rail-flow { animation: none; }
     }
   </style>
 
@@ -869,8 +994,10 @@ function renderStudioSvg(config, data, theme, syncedDate) {
   ${gridLines}
   ${undertones}
   <path d="${splineArea}" fill="url(#st-area-${theme.id})"/>
-  <path d="${splineLine}" stroke="url(#st-line-${theme.id})" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="${splineLine}" stroke="url(#st-line-${theme.id})" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="${splineLine}" stroke="${theme.ink}" stroke-width="2.6" stroke-opacity="0.72" stroke-linecap="round" fill="none" class="st-spline-packet"/>
 
+  <circle cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="5" fill="${theme.gold}" fill-opacity="0.32" class="st-peak-ring"/>
   <circle cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="4.2" fill="${theme.cardBg}" stroke="${theme.gold}" stroke-width="2.2"/>
   <circle cx="${lastPt.x.toFixed(1)}" cy="${lastPt.y.toFixed(1)}" r="4.8" fill="${theme.sage}" fill-opacity="0.35" class="st-live-ring"/>
   <circle cx="${lastPt.x.toFixed(1)}" cy="${lastPt.y.toFixed(1)}" r="3.6" fill="${theme.sage}"/>
@@ -893,8 +1020,9 @@ function renderStudioSvg(config, data, theme, syncedDate) {
   <text x="524" y="278" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="${theme.ink}">03 / LIVE ACTIVITY LOG</text>
   <text x="910" y="278" text-anchor="end" font-family="${FONT_MONO}" font-size="9.2" fill="${theme.inkMuted}">SYNCED ${escapeXml(syncedDate)}</text>
 
-  <!-- Architectural Timeline Rail -->
-  <line x1="530" y1="318" x2="530" y2="412" stroke="${theme.border}" stroke-width="1.2" stroke-dasharray="2 3"/>
+  <!-- Architectural Timeline Rail with Flowing Gold Signal -->
+  <line x1="530" y1="318" x2="530" y2="412" stroke="${theme.border}" stroke-width="1.2"/>
+  <line x1="530" y1="318" x2="530" y2="412" stroke="${theme.gold}" stroke-width="1.6" stroke-opacity="0.8" class="st-rail-flow"/>
   ${timelineRows}
 </svg>
 `;
@@ -970,53 +1098,79 @@ function renderGallerySvg(config, data, theme) {
     })
     .join("");
 
-  // Hardware-inspired tactile tech stack chips flush from x=28 to x=932 (total width = 904)
-  const chips = [
-    { label: "Flutter · Dart", color: "#3EB5A3", w: 112 },
-    { label: "C# · .NET", color: "#5DB075", w: 92 },
-    { label: "Python · RAG", color: "#648DC4", w: 108 },
-    { label: "TypeScript · React", color: "#7AA2D4", w: 138 },
-    { label: "Node.js", color: "#E0B074", w: 74 },
-    { label: "PostgreSQL · MySQL", color: "#648DC4", w: 142 },
-    { label: "Docker", color: "#5BB1C2", w: 72 },
-    { label: "AWS · Azure · GCP", color: "#D4845E", w: 130 },
-  ];
-  // Sum of chip widths = 868; 7 gaps = (904 - 868) / 7 = 5.14 -> wait, let's check exact sum!
-  const chipSum = chips.reduce((s, c) => s + c.w, 0);
-  const chipGap = (904 - chipSum) / (chips.length - 1);
+  // Kinetic 3-Tier Live Systems Topology Ribbon (Obsidian & Champagne Gold)
+  const topoTier = (x, title, tech, color, tag) => `
+    <g transform="translate(${x}, 306)">
+      <rect width="262" height="54" rx="11" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
+      <rect x="0.5" y="12" width="2.6" height="30" rx="1.3" fill="${color}"/>
+      <text x="15" y="23" font-family="${FONT_MONO}" font-size="8.6" font-weight="700" letter-spacing="1.1" fill="${color}">${escapeXml(tag)}</text>
+      <text x="248" y="23" text-anchor="end" font-family="${FONT_MONO}" font-size="8.8" fill="${theme.inkMuted}">${escapeXml(title)}</text>
+      <text x="15" y="42" font-family="${FONT_SANS}" font-size="11.6" font-weight="600" fill="${theme.ink}">${escapeXml(tech)}</text>
+    </g>`;
 
-  let chipX = 28;
-  const chipMarkup = chips
-    .map((ch) => {
-      const x = chipX;
-      chipX += ch.w + chipGap;
-      return `
-      <g transform="translate(${x.toFixed(1)}, 306)">
-        <rect width="${ch.w}" height="28" rx="8" fill="${theme.cardBg}" stroke="${theme.border}" stroke-width="1"/>
-        <circle cx="12" cy="14" r="3" fill="${ch.color}"/>
-        <text x="21" y="17.8" font-family="${FONT_MONO}" font-size="9.6" font-weight="600" fill="${theme.inkSecondary}">${escapeXml(ch.label)}</text>
-      </g>`;
-    })
-    .join("");
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="356" viewBox="0 0 960 356" fill="none" role="img" aria-label="Selected Systems and Core Stack Gallery">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="386" viewBox="0 0 960 386" fill="none" role="img" aria-label="Selected Systems and Live Architecture Topology">
   <defs>
-    <linearGradient id="g4-bg-${theme.id}" x1="0" y1="0" x2="960" y2="356" gradientUnits="userSpaceOnUse">
+    <linearGradient id="g4-bg-${theme.id}" x1="0" y1="0" x2="960" y2="386" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="${theme.bgTop}"/>
       <stop offset="100%" stop-color="${theme.bgBot}"/>
     </linearGradient>
   </defs>
 
-  <rect x="1" y="1" width="958" height="354" rx="18" fill="url(#g4-bg-${theme.id})" stroke="${theme.border}" stroke-width="1"/>
+  <style>
+    @keyframes g4Flow {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes g4FlowSlow {
+      from { stroke-dashoffset: 56; }
+      to { stroke-dashoffset: 0; }
+    }
+    .g4-bus-fast {
+      stroke-dasharray: 6 10;
+      animation: g4Flow 2.1s linear infinite;
+    }
+    .g4-bus-slow {
+      stroke-dasharray: 5 9;
+      animation: g4FlowSlow 2.9s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .g4-bus-fast, .g4-bus-slow { animation: none; }
+    }
+  </style>
+
+  <rect x="1" y="1" width="958" height="384" rx="18" fill="url(#g4-bg-${theme.id})" stroke="${theme.border}" stroke-width="1"/>
 
   <rect x="28" y="25" width="8" height="8" rx="2" fill="${theme.gold}"/>
-  <text x="44" y="33" font-family="${FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.6" fill="${theme.ink}">04 / SELECTED WORK &amp; PRODUCTION STACK</text>
+  <text x="44" y="33" font-family="${FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.6" fill="${theme.ink}">04 / SELECTED WORK &amp; LIVE SYSTEMS TOPOLOGY</text>
   <text x="932" y="33" text-anchor="end" font-family="${FONT_MONO}" font-size="9.8" letter-spacing="0.8" fill="${theme.inkMuted}">PINNED REPOSITORIES  ·  PRIVATE ENGINEERING LABS</text>
 
   ${cards}
 
   <line x1="28" y1="292" x2="932" y2="292" stroke="${theme.borderSubtle}" stroke-width="1"/>
-  ${chipMarkup}
+  <line x1="28" y1="292" x2="932" y2="292" stroke="${theme.gold}" stroke-width="1.2" stroke-opacity="0.4" class="g4-bus-slow"/>
+
+  <!-- Animated Inter-Tier Signal Connectors -->
+  <path d="M 290 326 C 314 326, 324 326, 349 326" stroke="${theme.border}" stroke-width="1.2" fill="none"/>
+  <path d="M 290 326 C 314 326, 324 326, 349 326" stroke="${theme.gold}" stroke-width="1.8" fill="none" class="g4-bus-fast"/>
+  <path d="M 290 340 C 314 340, 324 340, 349 340" stroke="${theme.border}" stroke-width="1.2" fill="none"/>
+  <path d="M 290 340 C 314 340, 324 340, 349 340" stroke="${theme.terracotta}" stroke-width="1.5" fill="none" class="g4-bus-slow"/>
+
+  <path d="M 611 326 C 635 326, 645 326, 670 326" stroke="${theme.border}" stroke-width="1.2" fill="none"/>
+  <path d="M 611 326 C 635 326, 645 326, 670 326" stroke="${theme.terracotta}" stroke-width="1.8" fill="none" class="g4-bus-fast"/>
+  <path d="M 611 340 C 635 340, 645 340, 670 340" stroke="${theme.border}" stroke-width="1.2" fill="none"/>
+  <path d="M 611 340 C 635 340, 645 340, 670 340" stroke="${theme.sage}" stroke-width="1.5" fill="none" class="g4-bus-slow"/>
+
+  <!-- Protocol Micro-Pills -->
+  <rect x="297" y="324" width="45" height="18" rx="5" fill="${theme.pillBg}" stroke="${theme.border}" stroke-width="1"/>
+  <text x="319.5" y="336" text-anchor="middle" font-family="${FONT_MONO}" font-size="7.8" font-weight="700" fill="${theme.gold}">API</text>
+
+  <rect x="618" y="324" width="45" height="18" rx="5" fill="${theme.pillBg}" stroke="${theme.border}" stroke-width="1"/>
+  <text x="640.5" y="336" text-anchor="middle" font-family="${FONT_MONO}" font-size="7.8" font-weight="700" fill="${theme.sage}">OCI</text>
+
+  <!-- 3 Production Stack Tiers -->
+  ${topoTier(28, "MOBILE & WEB", "Flutter · Dart · React · TS", theme.gold, "01 // CLIENTS")}
+  ${topoTier(349, "SERVICES & AI", "C# / .NET · Python RAG · Node", theme.terracotta, "02 // CORE ENGINE")}
+  ${topoTier(670, "DATA & CLOUD", "PostgreSQL · Docker · AWS/GCP", theme.sage, "03 // INFRA & CI")}
 </svg>
 `;
 }
