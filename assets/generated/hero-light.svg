@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="288" viewBox="0 0 960 288" fill="none" role="img" aria-label="Nguyễn Trung Nam — Software Engineer">
+  <defs>
+    <linearGradient id="hero-bg-light" x1="0" y1="0" x2="960" y2="288" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAFCFF"/>
+      <stop offset="100%" stop-color="#F4F7FB"/>
+    </linearGradient>
+    <radialGradient id="hero-glow-light" cx="82%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#0369A1" stop-opacity="0.09"/>
+      <stop offset="60%" stop-color="#4F46E5" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#F4F7FB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hero-accent-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="hero-sweep-light" x1="0" y1="0" x2="960" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0369A1" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#0369A1" stop-opacity="0.75"/>
+      <stop offset="65%" stop-color="#059669" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="hero-dots-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#64748B" fill-opacity="0.14"/>
+    </pattern>
+    <clipPath id="hero-clip-light">
+      <rect x="1" y="1" width="958" height="286" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    @keyframes beaconPulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      70% { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes traceFlow {
+      from { stroke-dashoffset: 64; }
+      to { stroke-dashoffset: 0; }
+    }
+    .beacon-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: beaconPulse 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+    .term-cursor {
+      animation: cursorBlink 1.15s steps(1) infinite;
+    }
+    .circuit-trace {
+      stroke-dasharray: 6 10;
+      animation: traceFlow 3.6s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .beacon-ring, .term-cursor, .circuit-trace { animation: none; }
+    }
+  </style>
+
+  <g clip-path="url(#hero-clip-light)">
+    <!-- Architectural Surface -->
+    <rect x="1" y="1" width="958" height="286" rx="16" fill="url(#hero-bg-light)"/>
+    <rect x="1" y="1" width="958" height="286" fill="url(#hero-dots-light)"/>
+    <rect x="1" y="1" width="958" height="286" fill="url(#hero-glow-light)"/>
+
+    <!-- Subtle Architectural Traces -->
+    <path d="M 548 52 L 548 286" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 4"/>
+    <path d="M 548 168 L 584 168" stroke="#0369A1" stroke-width="1.2" stroke-opacity="0.55" class="circuit-trace"/>
+    <circle cx="548" cy="168" r="2.5" fill="#0369A1"/>
+
+    <!-- Top Status Metadata Bar -->
+    <circle cx="42" cy="31" r="4" fill="#059669" fill-opacity="0.35" class="beacon-ring"/>
+    <circle cx="42" cy="31" r="3.5" fill="#059669"/>
+    <text x="56" y="35" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#475569">SYSTEM ONLINE  ·  VIETNAM (UTC+7)</text>
+
+    <text x="924" y="35" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="0.8" fill="#64748B">TELEMETRY SYNCED  ·  2026-12-20</text>
+    <line x1="36" y1="52" x2="924" y2="52" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Left Editorial Identity Block -->
+    <g transform="translate(36, 70)">
+      <!-- Custom Architectural Monogram Mark -->
+      <rect width="38" height="38" rx="9" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.2"/>
+      <path d="M 10 27 L 10 11 L 19 20 L 28 11 L 28 27" stroke="url(#hero-accent-light)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="19" cy="25.5" r="1.8" fill="#059669"/>
+
+      <text x="50" y="15" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" letter-spacing="1.4" fill="#0369A1">SOFTWARE ENGINEER  ·  @MINGOUWU</text>
+      <text x="50" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#475569">Full-Stack Systems · Cross-Platform · Applied AI</text>
+    </g>
+
+    <!-- Display Name -->
+    <text x="36" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-0.6" fill="#0F172A">Nguyễn Trung Nam</text>
+
+    <!-- Concise Engineering Thesis -->
+    <text x="36" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#475569">Engineering resilient full-stack applications, cross-platform</text>
+    <text x="36" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#475569">mobile &amp; .NET systems, and retrieval-augmented AI workflows.</text>
+
+    <!-- Capability Pills -->
+    
+      <g transform="translate(36, 226)">
+        <rect width="84" height="26" rx="6" fill="#EEF2F7" stroke="#D0D7DE" stroke-width="1"/>
+        <text x="42" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="500" fill="#475569">Full-Stack</text>
+      </g>
+      <g transform="translate(128, 226)">
+        <rect width="104" height="26" rx="6" fill="#EEF2F7" stroke="#D0D7DE" stroke-width="1"/>
+        <text x="52" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="500" fill="#475569">Flutter / Dart</text>
+      </g>
+      <g transform="translate(240, 226)">
+        <rect width="86" height="26" rx="6" fill="#EEF2F7" stroke="#D0D7DE" stroke-width="1"/>
+        <text x="43" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="500" fill="#475569">C# / .NET</text>
+      </g>
+      <g transform="translate(334, 226)">
+        <rect width="122" height="26" rx="6" fill="#EEF2F7" stroke="#D0D7DE" stroke-width="1"/>
+        <text x="61" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="500" fill="#475569">Applied AI / RAG</text>
+      </g>
+
+    <!-- Right Engineering Spec Terminal Panel -->
+    <g transform="translate(584, 70)">
+      <rect width="340" height="190" rx="12" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+      <!-- Window Header -->
+      <circle cx="18" cy="17" r="3.5" fill="#D0D7DE"/>
+      <circle cx="30" cy="17" r="3.5" fill="#D0D7DE"/>
+      <circle cx="42" cy="17" r="3.5" fill="#D0D7DE"/>
+      <text x="56" y="21" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">~/mingo/profile.ts</text>
+      <rect x="282" y="8" width="44" height="18" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="304" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#0369A1">LIVE</text>
+      <line x1="0" y1="33" x2="340" y2="33" stroke="#E2E8F0" stroke-width="1"/>
+
+      <!-- Code Spec Readout -->
+      <text x="16" y="57" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2">
+        <tspan fill="#7C3AED">export const</tspan><tspan fill="#0F172A"> profile </tspan><tspan fill="#64748B">= {</tspan>
+      </text>
+      <text x="16" y="78" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2">
+        <tspan fill="#0369A1">  stack</tspan><tspan fill="#64748B">:  [</tspan><tspan fill="#0F766E">&quot;Dart&quot;, &quot;C#&quot;, &quot;Python&quot;, &quot;JS&quot;</tspan><tspan fill="#64748B">],</tspan>
+      </text>
+      <text x="16" y="99" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2">
+        <tspan fill="#0369A1">  output</tspan><tspan fill="#64748B">: </tspan><tspan fill="#059669">1_923</tspan><tspan fill="#64748B">, // 12m contribs</tspan>
+      </text>
+      <text x="16" y="120" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2">
+        <tspan fill="#0369A1">  active</tspan><tspan fill="#64748B">: </tspan><tspan fill="#0F766E">"284d · 38d best"</tspan><tspan fill="#64748B">,</tspan>
+      </text>
+      <text x="16" y="141" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2">
+        <tspan fill="#0369A1">  repos</tspan><tspan fill="#64748B">:  </tspan><tspan fill="#059669">19</tspan><tspan fill="#64748B">, // public + private</tspan>
+      </text>
+      <text x="16" y="162" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2">
+        <tspan fill="#0369A1">  mode</tspan><tspan fill="#64748B">:   </tspan><tspan fill="#059669">"building"</tspan>
+      </text>
+      <rect x="155" y="152" width="6.5" height="12" rx="1" fill="#0369A1" class="term-cursor"/>
+      <text x="16" y="180" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" fill="#64748B">};</text>
+    </g>
+
+    <!-- Bottom Precision Accent Hairline -->
+    <rect x="1" y="285" width="958" height="2" fill="url(#hero-sweep-light)"/>
+  </g>
+
+  <!-- Crisp Outer Frame -->
+  <rect x="1" y="1" width="958" height="286" rx="16" stroke="#D0D7DE" stroke-width="1"/>
+</svg>

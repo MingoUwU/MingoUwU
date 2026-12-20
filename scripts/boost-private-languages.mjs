@@ -1,7 +1,13 @@
 import { readFile, writeFile } from "node:fs/promises";
 
-const outputPath =
-  process.argv[2] ?? "profile-3d-contrib/profile-night-view.svg";
+const targets =
+  process.argv.slice(2).length > 0
+    ? process.argv.slice(2)
+    : [
+        "profile-3d-contrib/profile-night-view.svg",
+        "profile-3d-contrib/profile-green.svg",
+      ];
+
 const owner = process.env.PROFILE_OWNER;
 const token = process.env.PROFILE_STATS_TOKEN;
 
@@ -73,7 +79,7 @@ function point(radius, angle) {
   };
 }
 
-function createLanguageGroup(languages) {
+function createLanguageGroup(languages, strokeColor, textColor) {
   const height = 260;
   const rowCount = 8;
   const offset = (rowCount - languages.length) / 2 + 0.5;
@@ -83,21 +89,21 @@ function createLanguageGroup(languages) {
   const markers = languages
     .map((entry, index) => {
       const y = (index + offset) * rowHeight - fontSize / 2;
-      return `<rect x="0" y="${y}" width="${fontSize}" height="${fontSize}" fill="${entry.color}" stroke="#00000f" stroke-width="1px"></rect>`;
+      return `<rect x="0" y="${y}" width="${fontSize}" height="${fontSize}" fill="${entry.color}" stroke="${strokeColor}" stroke-width="1px"></rect>`;
     })
     .join("");
 
   const labels = languages
     .map((entry, index) => {
       const y = (index + offset) * rowHeight;
-      return `<text dominant-baseline="middle" x="${fontSize * 1.2}" y="${y}" fill="#eeeeff" font-size="${fontSize}px">${escapeXml(entry.language)}</text>`;
+      return `<text dominant-baseline="middle" x="${fontSize * 1.2}" y="${y}" fill="${textColor}" font-size="${fontSize}px">${escapeXml(entry.language)}</text>`;
     })
     .join("");
 
   const total = languages.reduce((sum, entry) => sum + entry.contributions, 0);
   let startAngle = -Math.PI / 2;
   const paths = languages
-    .map((entry, index) => {
+    .map((entry) => {
       const endAngle =
         startAngle + (entry.contributions / total) * Math.PI * 2;
       const outerStart = point(117, startAngle);
@@ -107,74 +113,82 @@ function createLanguageGroup(languages) {
       const largeArc = endAngle - startAngle > Math.PI ? 1 : 0;
       const path = `M${outerStart.x},${outerStart.y}A117,117,0,${largeArc},1,${outerEnd.x},${outerEnd.y}L${innerEnd.x},${innerEnd.y}A65,65,0,${largeArc},0,${innerStart.x},${innerStart.y}Z`;
       startAngle = endAngle;
-      return `<path d="${path}" style="fill: ${entry.color};" stroke="#00000f" stroke-width="2px"><title>${escapeXml(entry.language)} ${entry.contributions}</title></path>`;
+      return `<path d="${path}" style="fill: ${entry.color};" stroke="${strokeColor}" stroke-width="2px"><title>${escapeXml(entry.language)} ${entry.contributions}</title></path>`;
     })
     .join("");
 
   return `<g transform="translate(40, 520)"><g transform="translate(273, 0)">${markers}${labels}</g><g transform="translate(130, 130)">${paths}</g></g>`;
 }
 
-const svg = await readFile(outputPath, "utf8");
+const privateCounts = new Map();
+for (const lab of privateLabs) {
+  privateCounts.set(lab.language, await countRecentCommits(lab.repository));
+}
+
 const startMarker = '<g transform="translate(40, 520)">';
 const endMarker =
   '<g><text style="font-size: 32px; font-weight: bold;" x="384"';
-const start = svg.indexOf(startMarker);
-const end = svg.indexOf(endMarker, start);
 
-if (start < 0 || end < 0) {
-  throw new Error("Unable to locate the language chart in the generated SVG.");
-}
+for (const outputPath of targets) {
+  const svg = await readFile(outputPath, "utf8");
+  const start = svg.indexOf(startMarker);
+  const end = svg.indexOf(endMarker, start);
 
-const currentGroup = svg.slice(start, end);
-const contributions = new Map();
-const titlePattern = /<title>([^<]+) (\d+)<\/title>/g;
+  if (start < 0 || end < 0) {
+    console.warn(`Skipping ${outputPath}: language chart group not found.`);
+    continue;
+  }
 
-for (const match of currentGroup.matchAll(titlePattern)) {
-  contributions.set(match[1], Number(match[2]));
-}
+  const currentGroup = svg.slice(start, end);
+  const strokeColor =
+    currentGroup.match(/stroke="([^"]+)"/)?.[1] ?? "#00000f";
+  const textColor =
+    currentGroup.match(/<text[^>]*fill="([^"]+)"/)?.[1] ?? "#eeeeff";
 
-for (const lab of privateLabs) {
-  const privateCommitCount = await countRecentCommits(lab.repository);
-  contributions.set(
-    lab.language,
-    (contributions.get(lab.language) ?? 0) + privateCommitCount,
+  const contributions = new Map();
+  const titlePattern = /<title>([^<]+) (\d+)<\/title>/g;
+
+  for (const match of currentGroup.matchAll(titlePattern)) {
+    contributions.set(match[1], Number(match[2]));
+  }
+
+  for (const [language, count] of privateCounts.entries()) {
+    contributions.set(language, (contributions.get(language) ?? 0) + count);
+  }
+
+  const existingOther = contributions.get("other") ?? 0;
+  contributions.delete("other");
+
+  const sorted = [...contributions.entries()]
+    .map(([language, count]) => ({
+      language,
+      contributions: count,
+      color: colors.get(language) ?? "#444444",
+    }))
+    .sort((left, right) => right.contributions - left.contributions);
+
+  const topLanguages = sorted.slice(0, 5);
+  const otherContributions =
+    existingOther +
+    sorted.slice(5).reduce((sum, entry) => sum + entry.contributions, 0);
+
+  if (otherContributions > 0) {
+    topLanguages.push({
+      language: "other",
+      contributions: otherContributions,
+      color: colors.get("other"),
+    });
+  }
+
+  const updatedSvg =
+    svg.slice(0, start) +
+    createLanguageGroup(topLanguages, strokeColor, textColor) +
+    svg.slice(end);
+
+  await writeFile(outputPath, updatedSvg, "utf8");
+  console.log(
+    `Updated ${outputPath}: ${topLanguages
+      .map((entry) => `${entry.language}=${entry.contributions}`)
+      .join(", ")}`,
   );
 }
-
-const existingOther = contributions.get("other") ?? 0;
-contributions.delete("other");
-
-const sorted = [...contributions.entries()]
-  .map(([language, count]) => ({
-    language,
-    contributions: count,
-    color: colors.get(language) ?? "#444444",
-  }))
-  .sort((left, right) => right.contributions - left.contributions);
-
-const topLanguages = sorted.slice(0, 5);
-const otherContributions =
-  existingOther +
-  sorted
-    .slice(5)
-    .reduce((sum, entry) => sum + entry.contributions, 0);
-
-if (otherContributions > 0) {
-  topLanguages.push({
-    language: "other",
-    contributions: otherContributions,
-    color: colors.get("other"),
-  });
-}
-
-const updatedSvg =
-  svg.slice(0, start) +
-  createLanguageGroup(topLanguages) +
-  svg.slice(end);
-
-await writeFile(outputPath, updatedSvg, "utf8");
-console.log(
-  `Language chart updated: ${topLanguages
-    .map((entry) => `${entry.language}=${entry.contributions}`)
-    .join(", ")}`,
-);

@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="292" viewBox="0 0 960 292" fill="none" role="img" aria-label="Technical Architecture and Stack">
+  <defs>
+    <linearGradient id="arch-bg-dark" x1="0" y1="0" x2="960" y2="292" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131924"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <pattern id="arch-dots-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#8B949E" fill-opacity="0.10"/>
+    </pattern>
+  </defs>
+
+  <style>
+    @keyframes busFlow {
+      from { stroke-dashoffset: 32; }
+      to { stroke-dashoffset: 0; }
+    }
+    .bus-flow {
+      stroke-dasharray: 4 6;
+      animation: busFlow 2.2s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bus-flow { animation: none; }
+    }
+  </style>
+
+  <rect x="1" y="1" width="958" height="290" rx="16" fill="url(#arch-bg-dark)"/>
+  <rect x="1" y="1" width="958" height="290" rx="16" fill="url(#arch-dots-dark)" stroke="#263040" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="32" y="25" width="7" height="7" rx="1.5" fill="#818CF8"/>
+  <text x="47" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#F0F6FC">02 / TECHNICAL ARCHITECTURE &amp; STACK</text>
+  <text x="928" y="33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="0.8" fill="#7D8998">END-TO-END SYSTEMS TOPOLOGY</text>
+
+  <!-- 4 Architectural Columns -->
+  
+      <g transform="translate(32, 54)">
+        <rect width="212" height="194" rx="12" fill="#151B23" stroke="#263040" stroke-width="1"/>
+        <rect x="14" y="14" width="24" height="18" rx="4" fill="#1B2330" stroke="#1E2633" stroke-width="1"/>
+        <text x="26" y="26.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" fill="#38BDF8">01</text>
+        <text x="45" y="26.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700" letter-spacing="0.6" fill="#F0F6FC">LANGUAGES</text>
+        <text x="14" y="47" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#7D8998">Typed &amp; multi-paradigm core</text>
+        <line x1="14" y1="57" x2="198" y2="57" stroke="#1E2633" stroke-width="1"/>
+        
+          <g transform="translate(14, 76)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#00B4AB"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">Dart</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Primary</text>
+          </g>
+          <g transform="translate(14, 99)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#178600"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">C#</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Primary</text>
+          </g>
+          <g transform="translate(14, 122)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#3572A5"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">Python</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Core</text>
+          </g>
+          <g transform="translate(14, 145)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#3178C6"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">TypeScript / JS</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Core</text>
+          </g>
+          <g transform="translate(14, 168)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#B07219"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">Java / C++</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Systems</text>
+          </g>
+      </g>
+      
+        <g transform="translate(244, 152)">
+          <line x1="0" y1="0" x2="16" y2="0" stroke="#263040" stroke-width="1.2"/>
+          <line x1="0" y1="0" x2="16" y2="0" stroke="#38BDF8" stroke-width="1.4" class="bus-flow"/>
+          <path d="M 11 -3 L 15 0 L 11 3" stroke="#38BDF8" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      <g transform="translate(260, 54)">
+        <rect width="212" height="194" rx="12" fill="#151B23" stroke="#263040" stroke-width="1"/>
+        <rect x="14" y="14" width="24" height="18" rx="4" fill="#1B2330" stroke="#1E2633" stroke-width="1"/>
+        <text x="26" y="26.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" fill="#818CF8">02</text>
+        <text x="45" y="26.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700" letter-spacing="0.6" fill="#F0F6FC">APPLICATION</text>
+        <text x="14" y="47" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#7D8998">Cross-platform clients &amp; APIs</text>
+        <line x1="14" y1="57" x2="198" y2="57" stroke="#1E2633" stroke-width="1"/>
+        
+          <g transform="translate(14, 76)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#38BDF8"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">Flutter</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Mobile</text>
+          </g>
+          <g transform="translate(14, 99)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#818CF8"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">.NET / ASP.NET</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Backend</text>
+          </g>
+          <g transform="translate(14, 122)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#61DAFB"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">React</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Frontend</text>
+          </g>
+          <g transform="translate(14, 145)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#34D399"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">Node.js</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Runtime</text>
+          </g>
+          <g transform="translate(14, 168)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#94A3B8"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">System Design</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Patterns</text>
+          </g>
+      </g>
+      
+        <g transform="translate(472, 152)">
+          <line x1="0" y1="0" x2="16" y2="0" stroke="#263040" stroke-width="1.2"/>
+          <line x1="0" y1="0" x2="16" y2="0" stroke="#38BDF8" stroke-width="1.4" class="bus-flow"/>
+          <path d="M 11 -3 L 15 0 L 11 3" stroke="#38BDF8" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      <g transform="translate(488, 54)">
+        <rect width="212" height="194" rx="12" fill="#151B23" stroke="#263040" stroke-width="1"/>
+        <rect x="14" y="14" width="24" height="18" rx="4" fill="#1B2330" stroke="#1E2633" stroke-width="1"/>
+        <text x="26" y="26.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" fill="#34D399">03</text>
+        <text x="45" y="26.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700" letter-spacing="0.6" fill="#F0F6FC">DATA &amp; AI</text>
+        <text x="14" y="47" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#7D8998">Persistence &amp; retrieval pipelines</text>
+        <line x1="14" y1="57" x2="198" y2="57" stroke="#1E2633" stroke-width="1"/>
+        
+          <g transform="translate(14, 76)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#4169E1"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">PostgreSQL</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">RDBMS</text>
+          </g>
+          <g transform="translate(14, 99)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#00758F"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">MySQL</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">RDBMS</text>
+          </g>
+          <g transform="translate(14, 122)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#A78BFA"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">RAG Pipelines</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Applied AI</text>
+          </g>
+          <g transform="translate(14, 145)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#E535AB"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">GraphQL APIs</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Query</text>
+          </g>
+          <g transform="translate(14, 168)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#38BDF8"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">RESTful Services</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Contracts</text>
+          </g>
+      </g>
+      
+        <g transform="translate(700, 152)">
+          <line x1="0" y1="0" x2="16" y2="0" stroke="#263040" stroke-width="1.2"/>
+          <line x1="0" y1="0" x2="16" y2="0" stroke="#38BDF8" stroke-width="1.4" class="bus-flow"/>
+          <path d="M 11 -3 L 15 0 L 11 3" stroke="#38BDF8" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      <g transform="translate(716, 54)">
+        <rect width="212" height="194" rx="12" fill="#151B23" stroke="#263040" stroke-width="1"/>
+        <rect x="14" y="14" width="24" height="18" rx="4" fill="#1B2330" stroke="#1E2633" stroke-width="1"/>
+        <text x="26" y="26.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" fill="#FBBF24">04</text>
+        <text x="45" y="26.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700" letter-spacing="0.6" fill="#F0F6FC">CLOUD &amp; OPS</text>
+        <text x="14" y="47" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#7D8998">Containers &amp; automated CI/CD</text>
+        <line x1="14" y1="57" x2="198" y2="57" stroke="#1E2633" stroke-width="1"/>
+        
+          <g transform="translate(14, 76)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#2496ED"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">Docker</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Containers</text>
+          </g>
+          <g transform="translate(14, 99)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#FF9900"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">AWS</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Cloud</text>
+          </g>
+          <g transform="translate(14, 122)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#0078D4"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">Microsoft Azure</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Cloud</text>
+          </g>
+          <g transform="translate(14, 145)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#4285F4"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">Google Cloud</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">Cloud</text>
+          </g>
+          <g transform="translate(14, 168)">
+            <circle cx="5" cy="-3.5" r="3.2" fill="#34D399"/>
+            <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#F0F6FC">GitHub Actions</text>
+            <text x="184" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#7D8998">CI/CD</text>
+          </g>
+      </g>
+      
+
+  <!-- Bottom Data Bus -->
+  <line x1="32" y1="268" x2="928" y2="268" stroke="#1E2633" stroke-width="1"/>
+  <line x1="32" y1="268" x2="928" y2="268" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.55" class="bus-flow"/>
+  <rect x="322" y="258" width="316" height="20" rx="6" fill="#151B23" stroke="#263040" stroke-width="1"/>
+  <text x="480" y="271.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="1.4" fill="#9BA7B4">ARCHITECT  ·  ENGINEER  ·  AUTOMATE  ·  SHIP</text>
+</svg>

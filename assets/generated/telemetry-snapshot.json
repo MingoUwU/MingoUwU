@@ -1,0 +1,132 @@
+{
+  "syncedDate": "2026-12-20",
+  "source": "local-verified-snapshot",
+  "annualContributions": 1923,
+  "totalCommits": 2159,
+  "totalRepositories": 19,
+  "pullRequests": 11,
+  "activeDays": 284,
+  "longestStreak": 38,
+  "currentStreak": 2,
+  "bestDay": 199,
+  "monthlyVelocity": [
+    {
+      "label": "Jan",
+      "value": 162
+    },
+    {
+      "label": "Feb",
+      "value": 173
+    },
+    {
+      "label": "Mar",
+      "value": 150
+    },
+    {
+      "label": "Apr",
+      "value": 190
+    },
+    {
+      "label": "May",
+      "value": 168
+    },
+    {
+      "label": "Jun",
+      "value": 133
+    },
+    {
+      "label": "Jul",
+      "value": 151
+    },
+    {
+      "label": "Aug",
+      "value": 179
+    },
+    {
+      "label": "Sep",
+      "value": 138
+    },
+    {
+      "label": "Oct",
+      "value": 156
+    },
+    {
+      "label": "Nov",
+      "value": 107
+    },
+    {
+      "label": "Dec",
+      "value": 178
+    }
+  ],
+  "languages": [
+    {
+      "name": "Dart",
+      "count": 264,
+      "color": "#00B4AB"
+    },
+    {
+      "name": "C#",
+      "count": 209,
+      "color": "#178600"
+    },
+    {
+      "name": "Python",
+      "count": 146,
+      "color": "#3572A5"
+    },
+    {
+      "name": "JavaScript",
+      "count": 110,
+      "color": "#F1E05A"
+    },
+    {
+      "name": "TypeScript",
+      "count": 59,
+      "color": "#3178C6"
+    },
+    {
+      "name": "Other",
+      "count": 6,
+      "color": "#6E7681"
+    }
+  ],
+  "featuredTracks": [
+    {
+      "name": "Cross-Platform Flutter Systems",
+      "repo": "dart-lab",
+      "visibility": "PRIVATE LAB",
+      "language": "Dart",
+      "color": "#00B4AB",
+      "metric": "264+ commits",
+      "summary": "Modular Flutter architecture, state orchestration, responsive layouts, and native device integrations."
+    },
+    {
+      "name": ".NET Backend & Clean Architecture",
+      "repo": "csharp-lab",
+      "visibility": "PRIVATE LAB",
+      "language": "C#",
+      "color": "#178600",
+      "metric": "209+ commits",
+      "summary": "Typed C# / .NET services, domain-driven patterns, relational data modeling, and scalable API design."
+    },
+    {
+      "name": "Applied AI & RAG Workflows",
+      "repo": "Model_RAG_MenuGreen",
+      "visibility": "COLLAB",
+      "language": "Python",
+      "color": "#3572A5",
+      "metric": "146+ commits",
+      "summary": "Retrieval-augmented generation pipelines, document indexing, and Python inference services."
+    },
+    {
+      "name": "Automated Telemetry Engine",
+      "repo": "MingoUwU/MingoUwU",
+      "visibility": "OPEN SOURCE",
+      "language": "JavaScript",
+      "color": "#F1E05A",
+      "metric": "CI/CD Live",
+      "summary": "Zero-dependency Node.js GraphQL collector & adaptive Dark/Light vector renderer synced via GitHub Actions."
+    }
+  ]
+}

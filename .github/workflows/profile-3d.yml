@@ -6,8 +6,14 @@ on:
   workflow_dispatch:
   push:
     branches:
-    - main
-    - master
+      - main
+    paths:
+      - "scripts/boost-private-languages.mjs"
+      - ".github/workflows/profile-3d.yml"
+
+concurrency:
+  group: profile-main-sync
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -16,21 +22,33 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - uses: yoshi389111/github-profile-3d-contrib@0.7.1
         env:
           # Personal token is required to aggregate language data from private repos.
           GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
-      - name: Add private C# and Dart activity to the language chart
+
+      - name: Add private C# and Dart activity to dark & light language charts
         env:
           PROFILE_OWNER: ${{ github.repository_owner }}
           PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
         run: node scripts/boost-private-languages.mjs
+
       - name: Commit & Push
         run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          git add -A .
-          git commit -m "generated 3d contrib"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile-3d-contrib/
+          if git diff --cached --quiet; then
+            echo "No 3D contribution changes to commit."
+            exit 0
+          fi
+          git pull --rebase origin main
+          git commit -m "chore(3d-contrib): update 3D contribution graphs [skip ci]"
           git push
