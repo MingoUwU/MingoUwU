@@ -1,7 +1,7 @@
 {
   "syncedDate": "2026-12-20",
-  "source": "local-verified-snapshot",
-  "annualContributions": 1929,
+  "source": "github-graphql-live",
+  "annualContributions": 1888,
   "totalCommits": 2159,
   "totalRepositories": 19,
   "pullRequests": 12,
@@ -56,59 +56,54 @@
     },
     {
       "label": "Dec",
-      "value": 99
+      "value": 103
     }
   ],
   "languages": [
     {
       "name": "Dart",
-      "count": 266,
+      "count": 267,
       "color": "#3CAEA3"
     },
     {
       "name": "C#",
-      "count": 210,
+      "count": 211,
       "color": "#5FA777"
     },
     {
       "name": "Python",
-      "count": 147,
+      "count": 148,
       "color": "#5B84B1"
     },
     {
       "name": "JavaScript",
-      "count": 112,
+      "count": 113,
       "color": "#D9B44A"
     },
     {
       "name": "TypeScript",
       "count": 59,
       "color": "#6C9BCF"
-    },
-    {
-      "name": "Other",
-      "count": 6,
-      "color": "#71717A"
     }
   ],
   "recentActivity": [
     {
       "repo": "MingoUwU",
-      "detail": "Editorial profile & GraphQL sync",
+      "detail": "Public repository update",
       "lang": "JavaScript",
-      "meta": "Active"
+      "meta": "Dec 20"
     },
     {
-      "repo": "dart-lab",
-      "detail": "Flutter cross-platform systems",
-      "lang": "Dart",
-      "meta": "266 commits"
+      "repo": "cake-store",
+      "detail": "Public repository update",
+      "lang": "TypeScript",
+      "meta": "Dec 19"
     },
     {
-      "repo": "csharp-lab",
-      "detail": ".NET services & data modeling",
-      "lang": "C#",
-      "meta": "210 commits"
+      "repo": "Kahoot",
+      "detail": "Public repository update",
+      "lang": "JavaScript",
+      "meta": "Oct 05"
     }
   ]
 }
