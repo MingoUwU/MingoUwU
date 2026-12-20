@@ -113,35 +113,34 @@
     }
   ],
   "fallbackSnapshot": {
-    "annualContributions": 1923,
+    "annualContributions": 1884,
     "totalCommits": 2159,
     "totalRepositories": 19,
-    "pullRequests": 11,
-    "activeDays": 284,
-    "longestStreak": 38,
-    "currentStreak": 2,
+    "pullRequests": 12,
+    "activeDays": 285,
+    "longestStreak": 220,
+    "currentStreak": 3,
     "bestDay": 199,
     "monthlyVelocity": [
-      { "label": "Jan", "value": 162 },
-      { "label": "Feb", "value": 173 },
-      { "label": "Mar", "value": 150 },
+      { "label": "Jan", "value": 185 },
+      { "label": "Feb", "value": 163 },
+      { "label": "Mar", "value": 223 },
       { "label": "Apr", "value": 190 },
-      { "label": "May", "value": 168 },
-      { "label": "Jun", "value": 133 },
-      { "label": "Jul", "value": 151 },
-      { "label": "Aug", "value": 179 },
-      { "label": "Sep", "value": 138 },
-      { "label": "Oct", "value": 156 },
-      { "label": "Nov", "value": 107 },
-      { "label": "Dec", "value": 178 }
+      { "label": "May", "value": 166 },
+      { "label": "Jun", "value": 190 },
+      { "label": "Jul", "value": 343 },
+      { "label": "Aug", "value": 34 },
+      { "label": "Sep", "value": 27 },
+      { "label": "Oct", "value": 38 },
+      { "label": "Nov", "value": 136 },
+      { "label": "Dec", "value": 99 }
     ],
     "languages": [
-      { "name": "Dart", "count": 264, "color": "#00B4AB" },
-      { "name": "C#", "count": 209, "color": "#178600" },
-      { "name": "Python", "count": 146, "color": "#3572A5" },
-      { "name": "JavaScript", "count": 110, "color": "#F1E05A" },
-      { "name": "TypeScript", "count": 59, "color": "#3178C6" },
-      { "name": "Other", "count": 6, "color": "#6E7681" }
+      { "name": "Dart", "count": 266, "color": "#3CAEA3" },
+      { "name": "C#", "count": 210, "color": "#5FA777" },
+      { "name": "Python", "count": 147, "color": "#5B84B1" },
+      { "name": "JavaScript", "count": 112, "color": "#D9B44A" },
+      { "name": "TypeScript", "count": 59, "color": "#6C9BCF" }
     ]
   }
 }

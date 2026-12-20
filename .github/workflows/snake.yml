@@ -22,13 +22,13 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: Generate refined dark & light contribution grid traces
+      - name: Generate editorial dark & light contribution grid traces
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=0284c7&color_dots=#eef2f7,#bae6fd,#7dd3fc,#38bdf8,#0284c7
-            dist/github-contribution-grid-snake-dark.svg?color_snake=38bdf8&color_dots=#161b22,#0c2d48,#0e4d6e,#0284c7,#38bdf8
+            dist/github-contribution-grid-snake.svg?color_snake=b45309&color_dots=#f4f4f5,#e4e4e7,#a1a1aa,#52525b,#18181b
+            dist/github-contribution-grid-snake-dark.svg?color_snake=d9a066&color_dots=#161b22,#27272a,#52525b,#a1a1aa,#f4f4f5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

@@ -1,7 +1,7 @@
 {
   "syncedDate": "2026-12-20",
-  "source": "github-graphql-live",
-  "annualContributions": 1884,
+  "source": "local-verified-snapshot",
+  "annualContributions": 1929,
   "totalCommits": 2159,
   "totalRepositories": 19,
   "pullRequests": 12,
@@ -63,65 +63,52 @@
     {
       "name": "Dart",
       "count": 266,
-      "color": "#00C4B8"
+      "color": "#3CAEA3"
     },
     {
       "name": "C#",
       "count": 210,
-      "color": "#22C55E"
+      "color": "#5FA777"
     },
     {
       "name": "Python",
       "count": 147,
-      "color": "#3B82F6"
+      "color": "#5B84B1"
     },
     {
       "name": "JavaScript",
       "count": 112,
-      "color": "#EAB308"
+      "color": "#D9B44A"
     },
     {
       "name": "TypeScript",
       "count": 59,
-      "color": "#38BDF8"
+      "color": "#6C9BCF"
+    },
+    {
+      "name": "Other",
+      "count": 6,
+      "color": "#71717A"
     }
   ],
-  "featuredTracks": [
+  "recentActivity": [
     {
-      "name": "Cross-Platform Flutter Systems",
+      "repo": "MingoUwU",
+      "detail": "Editorial profile & GraphQL sync",
+      "lang": "JavaScript",
+      "meta": "Active"
+    },
+    {
       "repo": "dart-lab",
-      "visibility": "PRIVATE LAB",
-      "language": "Dart",
-      "color": "#00B4AB",
-      "metric": "264+ commits",
-      "summary": "Modular Flutter architecture, state orchestration, responsive layouts, and native device integrations."
+      "detail": "Flutter cross-platform systems",
+      "lang": "Dart",
+      "meta": "266 commits"
     },
     {
-      "name": ".NET Backend & Clean Architecture",
       "repo": "csharp-lab",
-      "visibility": "PRIVATE LAB",
-      "language": "C#",
-      "color": "#178600",
-      "metric": "209+ commits",
-      "summary": "Typed C# / .NET services, domain-driven patterns, relational data modeling, and scalable API design."
-    },
-    {
-      "name": "Applied AI & RAG Workflows",
-      "repo": "Model_RAG_MenuGreen",
-      "visibility": "COLLAB",
-      "language": "Python",
-      "color": "#3572A5",
-      "metric": "146+ commits",
-      "summary": "Retrieval-augmented generation pipelines, document indexing, and Python inference services."
-    },
-    {
-      "name": "Automated Telemetry Engine",
-      "repo": "MingoUwU/MingoUwU",
-      "visibility": "OPEN SOURCE",
-      "language": "JavaScript",
-      "color": "#F1E05A",
-      "metric": "CI/CD Live",
-      "summary": "Zero-dependency Node.js GraphQL collector & adaptive Dark/Light vector renderer synced via GitHub Actions."
+      "detail": ".NET services & data modeling",
+      "lang": "C#",
+      "meta": "210 commits"
     }
   ]
 }
