@@ -188,21 +188,21 @@
       <g transform="translate(56, 270)">
         
         <rect x="0" y="0" width="22" height="2" rx="1" fill="#B45309"/>
-        <text x="0" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#141413">1,890</text>
+        <text x="0" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#141413">1,883</text>
         <text x="0" y="40" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" letter-spacing="0.9" fill="#57554F">CONTRIBUTIONS · 12M</text>
         <text x="0" y="53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#75736C">~5.2 daily avg</text>
       </g>
       <g transform="translate(280, 270)">
         <line x1="-22" y1="6" x2="-22" y2="48" stroke="#E2DFD5" stroke-width="1"/>
         <rect x="0" y="0" width="22" height="2" rx="1" fill="#C2410C"/>
-        <text x="0" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#141413">218d</text>
+        <text x="0" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#141413">217d</text>
         <text x="0" y="40" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" letter-spacing="0.9" fill="#57554F">LONGEST STREAK</text>
         <text x="0" y="53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#75736C">peak day · 199</text>
       </g>
       <g transform="translate(504, 270)">
         <line x1="-22" y1="6" x2="-22" y2="48" stroke="#E2DFD5" stroke-width="1"/>
         <rect x="0" y="0" width="22" height="2" rx="1" fill="#047857"/>
-        <text x="0" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#141413">286d</text>
+        <text x="0" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#141413">285d</text>
         <text x="0" y="40" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" letter-spacing="0.9" fill="#57554F">ACTIVE DAYS</text>
         <text x="0" y="53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#75736C">78% of calendar year</text>
       </g>
