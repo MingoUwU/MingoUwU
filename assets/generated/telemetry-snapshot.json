@@ -1,12 +1,12 @@
 {
   "syncedDate": "2027-01-02",
   "source": "github-graphql-live",
-  "annualContributions": 1827,
+  "annualContributions": 1820,
   "totalCommits": 2159,
   "totalRepositories": 19,
   "pullRequests": 12,
-  "activeDays": 277,
-  "longestStreak": 209,
+  "activeDays": 276,
+  "longestStreak": 208,
   "currentStreak": 0,
   "bestDay": 199,
   "monthlyVelocity": [
